@@ -1,0 +1,1363 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>멈춰! 100g | ちょっと待って！100g | Stop! 100g</title>
+  <style>
+    /* =========================================
+       1. 3가지 테마 컬러 & 디자인 변수
+       ========================================= */
+    :root, [data-theme="luxury"] {
+      --bg: #1C1410;
+      --card: rgba(252, 249, 245, 0.94);
+      --card-sub: rgba(243, 236, 227, 0.9);
+      --primary: #B45309;        /* 고급 딥 브라운/앰버 골드 */
+      --primary-soft: #FEF3C7;
+      --primary-text: #FFFFFF;
+      --winner: #0F766E;
+      --winner-bg: rgba(240, 253, 250, 0.96);
+      --warn: #B91C1C;
+      --warn-bg: rgba(254, 242, 242, 0.96);
+      --text: #1E1612;
+      --muted: #6E5D53;
+      --border: #DFD3C3;
+      --radius-card: 16px;
+      --radius-input: 10px;
+      --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.28);
+      --glow: none;
+      --font-num: -apple-system, BlinkMacSystemFont, "Pretendard", sans-serif;
+    }
+
+    [data-theme="cute"] {
+      --bg: #FFF0F5;
+      --card: rgba(255, 255, 255, 0.93);
+      --card-sub: rgba(255, 242, 247, 0.95);
+      --primary: #FF5C8A;
+      --primary-soft: #FFE3EC;
+      --primary-text: #FFFFFF;
+      --winner: #10B981;
+      --winner-bg: rgba(236, 253, 245, 0.96);
+      --warn: #D97706;
+      --warn-bg: rgba(255, 251, 235, 0.96);
+      --text: #4A2545;
+      --muted: #9D6B8E;
+      --border: #FFC2D4;
+      --radius-card: 26px;
+      --radius-input: 16px;
+      --shadow-card: 0 6px 0px #FFC2D4, 0 12px 24px rgba(255, 133, 179, 0.18);
+      --glow: none;
+      --font-num: "Pretendard", "Hiragino Maru Gothic ProN", sans-serif;
+    }
+
+    [data-theme="digital"] {
+      --bg: #050911;
+      --card: rgba(13, 20, 34, 0.90);
+      --card-sub: rgba(22, 33, 54, 0.92);
+      --primary: #00F5D4;
+      --primary-soft: rgba(0, 245, 212, 0.15);
+      --primary-text: #050911;
+      --winner: #39FF14;
+      --winner-bg: rgba(16, 42, 28, 0.93);
+      --warn: #FACC15;
+      --warn-bg: rgba(48, 39, 8, 0.94);
+      --text: #E2F8FF;
+      --muted: #7DD3FC;
+      --border: rgba(0, 245, 212, 0.35);
+      --radius-card: 12px;
+      --radius-input: 8px;
+      --shadow-card: 0 0 22px rgba(0, 245, 212, 0.12);
+      --glow: 0 0 14px rgba(57, 255, 20, 0.35);
+      --font-num: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      padding: 0 0 88px 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Hiragino Sans", "Segoe UI", sans-serif;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      position: relative;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* 라이브 배경화면 캔버스 */
+    #live-bg-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 14px 16px;
+    }
+
+    /* 상단 컨트롤 바 */
+    .top-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .pill-switch {
+      display: inline-flex;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      padding: 3px;
+      border-radius: 12px;
+      gap: 2px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+      backdrop-filter: blur(8px);
+    }
+    .switch-btn {
+      border: none;
+      background: transparent;
+      padding: 5px 8px;
+      border-radius: 9px;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+    .switch-btn.active {
+      background: var(--primary);
+      color: var(--primary-text);
+    }
+
+    /* 헤더 히어로 카드 */
+    header {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 18px 16px;
+      text-align: center;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-card);
+      backdrop-filter: blur(10px);
+    }
+    .badge-top {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 11.5px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    [data-theme="luxury"] .badge-top { color: #92400E; }
+    h1 {
+      margin: 0;
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      color: var(--text);
+    }
+    h1 span {
+      color: var(--primary);
+      font-family: var(--font-num);
+    }
+    .subtitle {
+      margin: 6px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* 카테고리 탭 */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+    .tab-btn {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-input);
+      padding: 10px 4px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s;
+      line-height: 1.35;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    }
+    .tab-btn.active {
+      border-color: var(--primary);
+      background: var(--primary);
+      color: var(--primary-text);
+      transform: translateY(-1px);
+    }
+
+    /* 국가별 특화 옵션 바 */
+    .locale-option-bar {
+      display: none;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-input);
+      padding: 9px 12px;
+      margin-bottom: 10px;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+      backdrop-filter: blur(8px);
+    }
+    .locale-option-bar.show { display: flex; }
+    .unit-toggle-group {
+      display: inline-flex;
+      background: var(--card-sub);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px;
+    }
+    .unit-toggle-btn {
+      border: none;
+      background: transparent;
+      padding: 4px 9px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .unit-toggle-btn.active {
+      background: var(--primary);
+      color: var(--primary-text);
+    }
+    .tax-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+    .tax-label input { width: 16px; height: 16px; accent-color: var(--primary); }
+
+    /* 유틸 버튼 바 */
+    .util-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 8px;
+    }
+    .btn-demo {
+      background: var(--card);
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+      border-radius: var(--radius-input);
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+    }
+    [data-theme="luxury"] .btn-demo { color: #92400E; border-color: #D97706; }
+    .btn-reset {
+      background: var(--card);
+      color: var(--muted);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-input);
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+    }
+
+    /* 상품 카드 */
+    .item-card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 15px;
+      margin-bottom: 14px;
+      position: relative;
+      transition: all 0.2s;
+      box-shadow: var(--shadow-card);
+      backdrop-filter: blur(10px);
+    }
+    .item-card.is-winner {
+      border-color: var(--winner);
+      background: var(--winner-bg);
+      box-shadow: var(--shadow-card), var(--glow);
+    }
+    .item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+    .item-label {
+      font-weight: 800;
+      font-size: 14px;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex: 1;
+    }
+    .item-badge-char {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 900;
+      font-family: var(--font-num);
+      flex-shrink: 0;
+    }
+    [data-theme="luxury"] .item-badge-char { color: #92400E; }
+    .item-card.is-winner .item-badge-char {
+      background: var(--winner);
+      color: #FFFFFF;
+    }
+    [data-theme="digital"] .item-card.is-winner .item-badge-char { color: #050911; }
+
+    .winner-tag {
+      display: none;
+      background: var(--winner);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    [data-theme="digital"] .winner-tag { color: #050911; }
+    .item-card.is-winner .winner-tag { display: inline-block; }
+
+    .name-input {
+      width: 100%;
+      border: none;
+      border-bottom: 1.5px dashed var(--border);
+      background: transparent;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      padding: 3px 4px;
+      outline: none;
+    }
+    .name-input::placeholder { color: var(--muted); opacity: 0.75; }
+    .btn-remove {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 18px;
+      cursor: pointer;
+      padding: 0 4px;
+    }
+
+    .input-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 0.8fr;
+      gap: 8px;
+    }
+    .field label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .field input {
+      width: 100%;
+      height: 44px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-input);
+      padding: 0 10px;
+      font-size: 16px;
+      font-weight: 800;
+      font-family: var(--font-num);
+      color: var(--text);
+      background: var(--card-sub);
+      text-align: right;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .field input:focus { border-color: var(--primary); }
+
+    .item-footer {
+      margin-top: 11px;
+      padding-top: 9px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+    }
+    .total-vol { color: var(--muted); font-weight: 600; }
+    .unit-price {
+      font-weight: 900;
+      font-size: 15.5px;
+      font-family: var(--font-num);
+      color: var(--text);
+    }
+    .item-card.is-winner .unit-price { color: var(--winner); }
+
+    /* 상품 추가 버튼 */
+    .btn-add {
+      width: 100%;
+      padding: 13px;
+      background: var(--card);
+      border: 2px dashed var(--border);
+      border-radius: var(--radius-card);
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-bottom: 16px;
+      backdrop-filter: blur(8px);
+    }
+
+    /* 분석 리포트 박스 */
+    .report-box {
+      background: var(--card);
+      border-radius: var(--radius-card);
+      padding: 18px;
+      border: 2px solid var(--primary);
+      box-shadow: var(--shadow-card);
+      display: none;
+      backdrop-filter: blur(12px);
+    }
+    .report-box.show { display: block; }
+    .report-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+    [data-theme="luxury"] .report-title { color: #92400E; }
+    .report-headline {
+      font-size: 18.5px;
+      font-weight: 900;
+      line-height: 1.45;
+      margin: 0 0 12px;
+    }
+    .trap-alert {
+      display: none;
+      background: var(--warn-bg);
+      border: 1.5px solid var(--warn);
+      color: var(--warn);
+      border-radius: var(--radius-input);
+      padding: 11px 12px;
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+    .trap-alert.show { display: block; }
+
+    .report-detail {
+      background: var(--card-sub);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-input);
+      padding: 12px;
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+
+    /* 시각적 단가 비교 바 차트 */
+    .bar-chart {
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .bar-row { font-size: 12px; }
+    .bar-meta {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .bar-track {
+      width: 100%;
+      height: 10px;
+      background: var(--card-sub);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--muted);
+      transition: width 0.35s ease;
+    }
+    .bar-fill.winner { background: var(--winner); }
+
+    /* 수익화 슬롯 1: 최저가 검색 버튼 */
+    .btn-affiliate {
+      display: block;
+      width: 100%;
+      text-align: center;
+      background: var(--primary);
+      color: var(--primary-text);
+      text-decoration: none;
+      font-weight: 900;
+      font-size: 14.5px;
+      padding: 14px;
+      border-radius: var(--radius-input);
+      margin-top: 6px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+    }
+    .affiliate-notice {
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 7px;
+    }
+
+    /* 수익화 슬롯 2: 하단 고정 광고 배너 영역 */
+    .ad-banner {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 60px;
+      background: var(--card);
+      border-top: 1.5px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: var(--muted);
+      z-index: 99;
+      backdrop-filter: blur(10px);
+    }
+    .ad-placeholder {
+      background: var(--card-sub);
+      border: 1px dashed var(--border);
+      padding: 8px 20px;
+      border-radius: 8px;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body data-theme="luxury">
+  <!-- 3가지 모드 전용 라이브 배경화면 캔버스 -->
+  <canvas id="live-bg-canvas"></canvas>
+
+  <div class="container">
+    <div class="top-controls">
+      <div class="pill-switch" id="theme-switch">
+        <button class="switch-btn active" id="btn-theme-luxury" onclick="setTheme('luxury')"></button>
+        <button class="switch-btn" id="btn-theme-cute" onclick="setTheme('cute')"></button>
+        <button class="switch-btn" id="btn-theme-digital" onclick="setTheme('digital')"></button>
+      </div>
+
+      <div class="pill-switch">
+        <button class="switch-btn" id="btn-lang-ko" onclick="setLang('ko')">🇰🇷 KO</button>
+        <button class="switch-btn" id="btn-lang-ja" onclick="setLang('ja')">🇯🇵 JP</button>
+        <button class="switch-btn" id="btn-lang-en" onclick="setLang('en')">🇺🇸 EN</button>
+      </div>
+    </div>
+
+    <header>
+      <div class="badge-top" id="ui-badge"></div>
+      <h1 id="ui-title"></h1>
+      <p class="subtitle" id="ui-subtitle"></p>
+    </header>
+
+    <div class="tabs" id="ui-tabs"></div>
+    <div class="locale-option-bar" id="locale-option-bar"></div>
+
+    <div class="util-bar">
+      <button class="btn-demo" id="ui-btn-demo" onclick="loadDemo()"></button>
+      <button class="btn-reset" id="ui-btn-reset" onclick="resetAll()"></button>
+    </div>
+
+    <div id="items-container"></div>
+    <button class="btn-add" id="btn-add" onclick="addItem()"></button>
+
+    <div class="report-box" id="report-box">
+      <div class="report-title" id="ui-report-title"></div>
+      <h2 class="report-headline" id="report-headline"></h2>
+      <div class="trap-alert" id="trap-alert"></div>
+      <div class="bar-chart" id="bar-chart"></div>
+      <div class="report-detail" id="report-detail"></div>
+
+      <a href="#" target="_blank" rel="noopener" class="btn-affiliate" id="affiliate-link"></a>
+      <div class="affiliate-notice" id="ui-affiliate-notice"></div>
+    </div>
+  </div>
+
+  <div class="ad-banner">
+    <div class="ad-placeholder" id="ui-ad-placeholder"></div>
+  </div>
+
+  <script>
+    /* =========================================
+       2. 3가지 라이브 배경화면 애니메이션 엔진
+       ========================================= */
+    const canvas = document.getElementById('live-bg-canvas');
+    const ctx = canvas.getContext('2d');
+    let width = 0, height = 0;
+    let animTime = 0;
+
+    // 테마별 상태 오브젝트
+    let luxuryOrbs = [];
+    let cuteBears = [];
+    let cuteSparkles = [];
+    let matrixDrops = [];
+    const matrixChars = '01アイウエオカキクケコ100g$¥SCAN#<>';
+
+    function resizeCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      initLiveElements();
+    }
+
+    function initLiveElements() {
+      // 1) 갈색 고급 앰비언트 빛무리 (Luxury Brown)
+      luxuryOrbs = Array.from({ length: 7 }, (_, i) => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: 90 + Math.random() * 140,
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: (Math.random() - 0.5) * 0.35,
+        color: i % 2 === 0 ? 'rgba(217, 119, 6, 0.14)' : 'rgba(180, 130, 80, 0.12)'
+      }));
+
+      // 2) 큐트 곰인형 라이브 배경 (Cute Teddy Bears + Hearts)
+      const bearCount = Math.max(6, Math.floor(width / 110));
+      cuteBears = Array.from({ length: bearCount }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        scale: 0.55 + Math.random() * 0.45,
+        vy: -(0.25 + Math.random() * 0.35),
+        swayOffset: Math.random() * Math.PI * 2,
+        swaySpeed: 0.012 + Math.random() * 0.01,
+        furColor: Math.random() > 0.45 ? '#D89A6A' : '#F4A7B9',
+        earInner: '#FFE4EC'
+      }));
+
+      cuteSparkles = Array.from({ length: 18 }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        size: 3 + Math.random() * 5,
+        vy: -(0.4 + Math.random() * 0.6),
+        phase: Math.random() * Math.PI * 2
+      }));
+
+      // 3) 디지털 해킹 매트릭스 (Digital Hacking)
+      const fontSize = 15;
+      const cols = Math.ceil(width / fontSize);
+      matrixDrops = Array.from({ length: cols }, () => ({
+        y: Math.random() * height,
+        speed: 1.4 + Math.random() * 2.8,
+        fontSize
+      }));
+    }
+
+    // 귀여운 곰인형 드로잉 함수
+    function drawTeddyBear(b) {
+      ctx.save();
+      const swayX = Math.sin(animTime * b.swaySpeed + b.swayOffset) * 14;
+      const rot = Math.sin(animTime * b.swaySpeed + b.swayOffset) * 0.14;
+      ctx.translate(b.x + swayX, b.y);
+      ctx.rotate(rot);
+      ctx.scale(b.scale, b.scale);
+
+      // 왼쪽·오른쪽 귀
+      ctx.fillStyle = b.furColor;
+      ctx.beginPath();
+      ctx.arc(-18, -18, 10, 0, Math.PI * 2);
+      ctx.arc(18, -18, 10, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 귓속 분홍
+      ctx.fillStyle = b.earInner;
+      ctx.beginPath();
+      ctx.arc(-18, -18, 5, 0, Math.PI * 2);
+      ctx.arc(18, -18, 5, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 몸통
+      ctx.fillStyle = b.furColor;
+      ctx.beginPath();
+      ctx.ellipse(0, 16, 16, 18, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 얼굴
+      ctx.fillStyle = b.furColor;
+      ctx.beginPath();
+      ctx.arc(0, -4, 21, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 주둥이 크림 영역
+      ctx.fillStyle = '#FFF5F7';
+      ctx.beginPath();
+      ctx.ellipse(0, 2, 9, 6.5, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 눈 & 코 & 미소
+      ctx.fillStyle = '#3B1E36';
+      ctx.beginPath();
+      ctx.arc(-7, -7, 2.4, 0, Math.PI * 2);
+      ctx.arc(7, -7, 2.4, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.ellipse(0, 0.5, 2.6, 1.8, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = '#3B1E36';
+      ctx.lineWidth = 1.5;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.arc(-3, 2.5, 3, 0.1 * Math.PI, 0.9 * Math.PI);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(3, 2.5, 3, 0.1 * Math.PI, 0.9 * Math.PI);
+      ctx.stroke();
+
+      // 볼터치
+      ctx.fillStyle = 'rgba(255, 110, 155, 0.45)';
+      ctx.beginPath();
+      ctx.arc(-12, 1, 3.8, 0, Math.PI * 2);
+      ctx.arc(12, 1, 3.8, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.restore();
+    }
+
+    function drawLiveBackground() {
+      animTime++;
+      const theme = document.body.getAttribute('data-theme') || 'luxury';
+
+      if (theme === 'luxury') {
+        // 갈색 고급 그라데이션 + 따뜻한 골드/브라운 빛무리
+        const grad = ctx.createLinearGradient(0, 0, width, height);
+        grad.addColorStop(0, '#231710');
+        grad.addColorStop(0.55, '#3A261A');
+        grad.addColorStop(1, '#1A110C');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, width, height);
+
+        luxuryOrbs.forEach(o => {
+          o.x += o.vx;
+          o.y += o.vy;
+          if (o.x < -o.r) o.x = width + o.r;
+          if (o.x > width + o.r) o.x = -o.r;
+          if (o.y < -o.r) o.y = height + o.r;
+          if (o.y > height + o.r) o.y = -o.r;
+
+          const radial = ctx.createRadialGradient(o.x, o.y, 10, o.x, o.y, o.r);
+          radial.addColorStop(0, o.color);
+          radial.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = radial;
+          ctx.beginPath();
+          ctx.arc(o.x, o.y, o.r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+      } else if (theme === 'cute') {
+        // 몽글몽글 파스텔 핑크 배경 + 곰인형 & 반짝이
+        ctx.fillStyle = '#FFF2F6';
+        ctx.fillRect(0, 0, width, height);
+
+        cuteSparkles.forEach(s => {
+          s.y += s.vy;
+          if (s.y < -20) {
+            s.y = height + 20;
+            s.x = Math.random() * width;
+          }
+          const alpha = 0.35 + 0.35 * Math.sin(animTime * 0.04 + s.phase);
+          ctx.fillStyle = `rgba(255, 130, 175, ${alpha})`;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        cuteBears.forEach(b => {
+          b.y += b.vy;
+          if (b.y < -60) {
+            b.y = height + 60;
+            b.x = Math.random() * width;
+          }
+          drawTeddyBear(b);
+        });
+
+      } else if (theme === 'digital') {
+        // 디지털 해킹 코드 스트림
+        ctx.fillStyle = 'rgba(5, 9, 17, 0.22)';
+        ctx.fillRect(0, 0, width, height);
+
+        matrixDrops.forEach((drop, idx) => {
+          const ch = matrixChars[Math.floor(Math.random() * matrixChars.length)];
+          const x = idx * drop.fontSize;
+          ctx.font = `700 ${drop.fontSize}px "SFMono-Regular", Consolas, monospace`;
+          ctx.fillStyle = idx % 5 === 0 ? '#00F5D4' : 'rgba(57, 255, 20, 0.52)';
+          ctx.fillText(ch, x, drop.y);
+
+          drop.y += drop.speed * 4.5;
+          if (drop.y > height && Math.random() > 0.975) {
+            drop.y = -20;
+          }
+        });
+      }
+
+      requestAnimationFrame(drawLiveBackground);
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+    drawLiveBackground();
+
+    /* =========================================
+       3. 다국어(KO / JP / EN) & 단위 계산 로직
+       ========================================= */
+    const I18N = {
+      ko: {
+        themes: { luxury: '✨ 갈색고급', cute: '🧸 큐트곰', digital: '👾 해킹디지털' },
+        badge: '🚨 결제 전 5초 필수 체크',
+        title: '멈춰! <span>100g</span>',
+        subtitle: '대용량이라고 무조건 쌀까? 진짜 단위 가격 판독기',
+        btnDemo: '⚡ 예시 데이터 채우기',
+        btnReset: '초기화',
+        btnAdd: '+ 비교 상품 추가 (최대 4개)',
+        itemPrefix: '상품',
+        namePlaceholder: '상품명 입력 (선택)',
+        winnerTag: '🚨 멈춰! 찐승자',
+        labelPrice: '결제 가격 (원)',
+        labelVol: (u) => `1개 용량 (${u})`,
+        labelQty: '수량 (개)',
+        totalVol: (v, u) => `총 ${v.toLocaleString('ko-KR')}${u}`,
+        totalEmpty: '총 용량: -',
+        perUnit: (base, priceStr) => `${base}당 ${priceStr}`,
+        perUnitEmpty: (base) => `${base}당 -원`,
+        reportTitle: '🚨 멈춰! 100g 가성비 판독 리포트',
+        tieHeadline: '두 상품의 단위 가격이 똑같습니다!',
+        tieDetail: (base, priceStr) => `모두 <b>${base}당 ${priceStr}</b>으로 가성비가 동일해요. 보관하기 편한 쪽을 고르세요!`,
+        winHeadline: (name, base, diffStr, pct) => `<span style="color:var(--winner);">[${name}]</span> 승!<br>${base}당 <b>${diffStr} (${pct}%)</b> 더 저렴해요.`,
+        winDetail: (w, r, base, wPrice, rPrice, scaleText, scaleSaveStr) => `
+          • 1등 <b>${w}</b>: ${base}당 <b>${wPrice}</b><br>
+          • 2등 <b>${r}</b>: ${base}당 ${rPrice}<br>
+          👉 <b>${scaleText}</b> 기준으로 사면 약 <b>${scaleSaveStr}</b> 아끼는 셈입니다!
+        `,
+        trapAlert: (name, base, diffStr) => `⚠️ 대용량 함정 경보! 가장 큰 <b>[${name}]</b>이 오히려 ${base}당 <b>${diffStr} 더 비쌉니다!</b>`,
+        affiliateBtn: '🛒 쿠팡에서 온라인 최저가 확인하기 →',
+        affiliateNotice: '※ 쿠팡 파트너스 / 쇼핑 최저가 검색 연동 슬롯',
+        adPlaceholder: '📢 하단 배너 광고 영역 (AdSense / AdFit)',
+        affiliateUrl: (q) => `https://www.coupang.com/np/search?q=${q}`,
+        formatCurrency: (val) => `${Math.round(val).toLocaleString('ko-KR')}원`,
+        tabs: {
+          meat: { label: '🥩 정육·반찬', sub: '(100g당)', unit: 'g', baseAmt: 100, baseText: '100g', scaleAmt: 1000, scaleText: '1kg(1,000g)', sub10: true },
+          snack: { label: '🍪 과자·견과', sub: '(100g/10g)', unit: 'g', baseAmt: 100, baseText: '100g', scaleAmt: 1000, scaleText: '1kg(1,000g)', sub10: true },
+          drink: { label: '🥤 음료·우유', sub: '(100ml당)', unit: 'ml', baseAmt: 100, baseText: '100ml', scaleAmt: 1000, scaleText: '1L(1,000ml)', sub10: false },
+          count: { label: '🍜 라면·계란', sub: '(1개/1알당)', unit: '개', baseAmt: 1, baseText: '1개', scaleAmt: 20, scaleText: '20개(1박스)', sub10: false }
+        },
+        demos: {
+          meat: [
+            { name: '마트 일반팩 삼겹살', price: 15800, vol: 600, qty: 1 },
+            { name: '창고형 대용량 삼겹살', price: 39900, vol: 1800, qty: 1 }
+          ],
+          snack: [
+            { name: '대용량 벌크 박스', price: 14900, vol: 1200, qty: 1 },
+            { name: '마트 4봉지 묶음 번들', price: 3980, vol: 84, qty: 4 }
+          ],
+          drink: [
+            { name: '500ml × 20병 묶음', price: 11900, vol: 500, qty: 20 },
+            { name: '2L × 6병 대용량 묶음', price: 8900, vol: 2000, qty: 6 }
+          ],
+          count: [
+            { name: '편의점 5개입 번들', price: 4850, vol: 1, qty: 5 },
+            { name: '온라인 20개입 박스', price: 15900, vol: 1, qty: 20 }
+          ]
+        }
+      },
+
+      ja: {
+        themes: { luxury: '✨ ブラウン高級', cute: '🧸 キュート熊', digital: '👾 ハッキング' },
+        badge: '🚨 レジに行く前の5秒チェック',
+        title: 'ちょっと待って！<span>100g</span>',
+        subtitle: '大容量＝本当にお得？100gあたりの実質単価を即判定',
+        btnDemo: '⚡ サンプルで試す',
+        btnReset: 'リセット',
+        btnAdd: '+ 比較商品を追加 (最大4つ)',
+        itemPrefix: '商品',
+        namePlaceholder: '商品名 (任意)',
+        winnerTag: '🚨 お得No.1！',
+        labelPrice: '価格 (円)',
+        labelVol: (u) => `1個の容量 (${u})`,
+        labelQty: '数量 (個/本)',
+        totalVol: (v, u) => `合計 ${v.toLocaleString('ja-JP')}${u}`,
+        totalEmpty: '合計容量: -',
+        perUnit: (base, priceStr) => `${base}あたり ${priceStr}`,
+        perUnitEmpty: (base) => `${base}あたり -円`,
+        reportTitle: '🚨 ちょっと待って！コスパ判定レポート',
+        tieHeadline: 'どちらも同じ単価です！',
+        tieDetail: (base, priceStr) => `どちらも<b>${base}あたり ${priceStr}</b>で同じコスパです。使いやすい方を選びましょう！`,
+        winHeadline: (name, base, diffStr, pct) => `<span style="color:var(--winner);">[${name}]</span> の勝ち！<br>${base}あたり <b>${diffStr} (${pct}%)</b> お得です。`,
+        winDetail: (w, r, base, wPrice, rPrice, scaleText, scaleSaveStr) => `
+          • 1位 <b>${w}</b>: ${base}あたり <b>${wPrice}</b><br>
+          • 2位 <b>${r}</b>: ${base}あたり ${rPrice}<br>
+          👉 <b>${scaleText}</b> 買うと約 <b>${scaleSaveStr}</b> 節約できます！
+        `,
+        trapAlert: (name, base, diffStr) => `⚠️ 大容量の罠に注意！一番大きい <b>[${name}]</b> の方が${base}あたり <b>${diffStr} 割高</b>です！`,
+        affiliateBtn: '🛒 Amazon.co.jp で最安値をチェック →',
+        affiliateNotice: '※ Amazonアソシエイト・最安値検索リンク枠',
+        adPlaceholder: '📢 バナー広告枠 (Google AdSense)',
+        affiliateUrl: (q) => `https://www.amazon.co.jp/s?k=${q}`,
+        formatCurrency: (val) => `${Math.round(val).toLocaleString('ja-JP')}円`,
+        tabs: {
+          meat: { label: '🥩 精肉・惣菜', sub: '(100g)', unit: 'g', baseAmt: 100, baseText: '100g', scaleAmt: 1000, scaleText: '1kg(1,000g)', sub10: false },
+          snack: { label: '🍪 お菓子・袋', sub: '(100g/10g)', unit: 'g', baseAmt: 100, baseText: '100g', scaleAmt: 1000, scaleText: '1kg(1,000g)', sub10: true },
+          drink: { label: '🥤 飲料・牛乳', sub: '(100ml)', unit: 'ml', baseAmt: 100, baseText: '100ml', scaleAmt: 1000, scaleText: '1L(1,000ml)', sub10: false },
+          count: { label: '🍜 麺・卵・個数', sub: '(1個あたり)', unit: '個', baseAmt: 1, baseText: '1個', scaleAmt: 20, scaleText: '20個', sub10: false }
+        },
+        demos: {
+          meat: [
+            { name: '通常パック 豚バラ', price: 598, vol: 300, qty: 1 },
+            { name: 'ジャンボパック 豚バラ', price: 1580, vol: 900, qty: 1 }
+          ],
+          snack: [
+            { name: 'ファミリーパック大袋', price: 398, vol: 240, qty: 1 },
+            { name: '通常サイズ 3袋まとめ', price: 330, vol: 85, qty: 3 }
+          ],
+          drink: [
+            { name: '500ml × 24本ケース', price: 1980, vol: 500, qty: 24 },
+            { name: '2L × 6本ケース', price: 798, vol: 2000, qty: 6 }
+          ],
+          count: [
+            { name: '5食パック袋麺', price: 458, vol: 1, qty: 5 },
+            { name: '30食箱買いケース', price: 2480, vol: 1, qty: 30 }
+          ]
+        }
+      },
+
+      en: {
+        themes: { luxury: '✨ Brown Lux', cute: '🧸 Cute Bear', digital: '👾 Cyber Hack' },
+        badge: '🚨 5-Sec Check Before You Buy',
+        title: 'Stop! <span>100g</span>',
+        subtitle: 'Is bulk really cheaper? Instant grocery unit-price checker',
+        btnDemo: '⚡ Try Sample Data',
+        btnReset: 'Reset',
+        btnAdd: '+ Add Item to Compare (Max 4)',
+        itemPrefix: 'Item',
+        namePlaceholder: 'Item name (optional)',
+        winnerTag: '🚨 Best Value!',
+        labelPrice: 'Price ($)',
+        labelVol: (u) => `Size (${u})`,
+        labelQty: 'Qty (pack)',
+        totalVol: (v, u) => `Total: ${v.toLocaleString('en-US')} ${u}`,
+        totalEmpty: 'Total size: -',
+        perUnit: (base, priceStr) => `${priceStr} / ${base}`,
+        perUnitEmpty: (base) => `$- / ${base}`,
+        reportTitle: '🚨 Stop! Unit Price Verdict',
+        tieHeadline: 'Both items have the exact same unit price!',
+        tieDetail: (base, priceStr) => `Both cost <b>${priceStr} per ${base}</b>. Pick whichever size fits your pantry best!`,
+        winHeadline: (name, base, diffStr, pct) => `<span style="color:var(--winner);">[${name}]</span> Wins!<br>Cheaper by <b>${diffStr}/${base} (${pct}% off)</b>.`,
+        winDetail: (w, r, base, wPrice, rPrice, scaleText, scaleSaveStr) => `
+          • #1 <b>${w}</b>: <b>${wPrice}</b> / ${base}<br>
+          • #2 <b>${r}</b>: ${rPrice} / ${base}<br>
+          👉 Buying <b>${scaleText}</b> saves you about <b>${scaleSaveStr}</b>!
+        `,
+        trapAlert: (name, base, diffStr) => `⚠️ Bulk Trap Alert! The largest pack <b>[${name}]</b> actually costs <b>${diffStr}/${base} MORE!</b>`,
+        affiliateBtn: '🛒 Check Best Bulk Deals on Amazon →',
+        affiliateNotice: '※ Amazon Associates / Best Deal Search Link Slot',
+        adPlaceholder: '📢 Ad Banner Space (Google AdSense)',
+        affiliateUrl: (q) => `https://www.amazon.com/s?k=${q}`,
+        formatCurrency: (val) => `$${val.toFixed(2)}`,
+        tabs: {
+          meat: { label: '🥩 Meat & Deli', subMetric: '(100g)', subUs: '(per oz)', unitMetric: 'g', unitUs: 'oz', baseMetric: 100, baseUs: 1, baseTextMetric: '100g', baseTextUs: 'oz', scaleMetric: 1000, scaleUs: 16, scaleTextMetric: '1kg (1,000g)', scaleTextUs: '1 lb (16 oz)', sub10: false },
+          snack: { label: '🍪 Snacks', subMetric: '(100g)', subUs: '(per oz)', unitMetric: 'g', unitUs: 'oz', baseMetric: 100, baseUs: 1, baseTextMetric: '100g', baseTextUs: 'oz', scaleMetric: 1000, scaleUs: 16, scaleTextMetric: '1kg (1,000g)', scaleTextUs: '1 lb (16 oz)', sub10: false },
+          drink: { label: '🥤 Drinks', subMetric: '(100ml)', subUs: '(fl oz)', unitMetric: 'ml', unitUs: 'fl oz', baseMetric: 100, baseUs: 1, baseTextMetric: '100ml', baseTextUs: 'fl oz', scaleMetric: 1000, scaleUs: 64, scaleTextMetric: '1L (1,000ml)', scaleTextUs: 'Half Gallon (64 fl oz)', sub10: false },
+          count: { label: '🍜 Count/Eggs', subMetric: '(each)', subUs: '(each)', unitMetric: 'ea', unitUs: 'ea', baseMetric: 1, baseUs: 1, baseTextMetric: 'ea', baseTextUs: 'ea', scaleMetric: 24, scaleUs: 24, scaleTextMetric: '24-pack', scaleTextUs: '24-pack', sub10: false }
+        },
+        demos: {
+          meat: [
+            { name: 'Regular Pack Chicken', price: 8.99, vol: 16, qty: 1 },
+            { name: 'Family Value Pack', price: 19.99, vol: 48, qty: 1 }
+          ],
+          snack: [
+            { name: 'Party Size Bag', price: 6.49, vol: 18, qty: 1 },
+            { name: '4-Pack Multipack', price: 4.99, vol: 3.5, qty: 4 }
+          ],
+          drink: [
+            { name: '12-Pack Cans (12 fl oz)', price: 7.99, vol: 12, qty: 12 },
+            { name: '6-Pack Bottles (16.9 fl oz)', price: 5.49, vol: 16.9, qty: 6 }
+          ],
+          count: [
+            { name: '12-Count Carton Eggs', price: 4.29, vol: 1, qty: 12 },
+            { name: '30-Count Value Flat', price: 8.99, vol: 1, qty: 30 }
+          ]
+        }
+      }
+    };
+
+    function detectInitialLang() {
+      const navLang = (navigator.language || 'ko').toLowerCase();
+      if (navLang.startsWith('ja')) return 'ja';
+      if (navLang.startsWith('en')) return 'en';
+      return 'ko';
+    }
+
+    let currentLang = detectInitialLang();
+    let currentTheme = localStorage.getItem('stop100g_theme') || 'luxury';
+    let currentCat = 'meat';
+    let usUnitMode = 'us';
+    let jpIncludeTax = false;
+
+    let items = [
+      { id: 1, name: '', price: '', vol: '', qty: 1 },
+      { id: 2, name: '', price: '', vol: '', qty: 1 }
+    ];
+    let nextId = 3;
+
+    function setTheme(theme) {
+      currentTheme = theme;
+      document.body.setAttribute('data-theme', theme);
+      localStorage.setItem('stop100g_theme', theme);
+      ['luxury', 'cute', 'digital'].forEach(t => {
+        document.getElementById(`btn-theme-${t}`).classList.toggle('active', t === theme);
+      });
+    }
+
+    function getCatConfig() {
+      const t = I18N[currentLang].tabs[currentCat];
+      if (currentLang === 'en') {
+        const isUs = usUnitMode === 'us';
+        return {
+          unitLabel: isUs ? t.unitUs : t.unitMetric,
+          baseAmount: isUs ? t.baseUs : t.baseMetric,
+          baseText: isUs ? t.baseTextUs : t.baseTextMetric,
+          compareScale: isUs ? t.scaleUs : t.scaleMetric,
+          compareScaleText: isUs ? t.scaleTextUs : t.scaleTextMetric,
+          showSub10: false
+        };
+      }
+      return {
+        unitLabel: t.unit,
+        baseAmount: t.baseAmt,
+        baseText: t.baseText,
+        compareScale: t.scaleAmt,
+        compareScaleText: t.scaleText,
+        showSub10: t.sub10
+      };
+    }
+
+    function setLang(lang) {
+      currentLang = lang;
+      render();
+    }
+
+    function setCategory(cat) {
+      currentCat = cat;
+      render();
+    }
+
+    function setUsUnitMode(mode) {
+      usUnitMode = mode;
+      render();
+    }
+
+    function toggleJpTax(checked) {
+      jpIncludeTax = checked;
+      calculate();
+    }
+
+    function addItem() {
+      if (items.length >= 4) return;
+      items.push({ id: nextId++, name: '', price: '', vol: '', qty: 1 });
+      render();
+    }
+
+    function removeItem(id) {
+      if (items.length <= 2) return;
+      items = items.filter(item => item.id !== id);
+      render();
+    }
+
+    function updateField(id, field, value) {
+      const target = items.find(item => item.id === id);
+      if (!target) return;
+      target[field] = value;
+      calculate();
+    }
+
+    function loadDemo() {
+      const demoData = I18N[currentLang].demos[currentCat];
+      items = demoData.map((d, idx) => ({
+        id: idx + 1,
+        name: d.name,
+        price: d.price,
+        vol: d.vol,
+        qty: d.qty
+      }));
+      nextId = items.length + 1;
+      render();
+    }
+
+    function resetAll() {
+      items = [
+        { id: 1, name: '', price: '', vol: '', qty: 1 },
+        { id: 2, name: '', price: '', vol: '', qty: 1 }
+      ];
+      nextId = 3;
+      render();
+    }
+
+    function render() {
+      const L = I18N[currentLang];
+      const cfg = getCatConfig();
+
+      document.body.setAttribute('data-theme', currentTheme);
+      ['luxury', 'cute', 'digital'].forEach(t => {
+        const btn = document.getElementById(`btn-theme-${t}`);
+        btn.textContent = L.themes[t];
+        btn.classList.toggle('active', t === currentTheme);
+      });
+
+      ['ko', 'ja', 'en'].forEach(code => {
+        document.getElementById(`btn-lang-${code}`).classList.toggle('active', code === currentLang);
+      });
+
+      document.getElementById('ui-badge').textContent = L.badge;
+      document.getElementById('ui-title').innerHTML = L.title;
+      document.getElementById('ui-subtitle').textContent = L.subtitle;
+      document.getElementById('ui-btn-demo').textContent = L.btnDemo;
+      document.getElementById('ui-btn-reset').textContent = L.btnReset;
+      document.getElementById('btn-add').textContent = L.btnAdd;
+      document.getElementById('ui-report-title').textContent = L.reportTitle;
+      document.getElementById('affiliate-link').textContent = L.affiliateBtn;
+      document.getElementById('ui-affiliate-notice').textContent = L.affiliateNotice;
+      document.getElementById('ui-ad-placeholder').textContent = L.adPlaceholder;
+
+      const tabsEl = document.getElementById('ui-tabs');
+      tabsEl.innerHTML = '';
+      ['meat', 'snack', 'drink', 'count'].forEach(catKey => {
+        const t = L.tabs[catKey];
+        const subText = currentLang === 'en' ? (usUnitMode === 'us' ? t.subUs : t.subMetric) : t.sub;
+        const btn = document.createElement('button');
+        btn.className = `tab-btn ${catKey === currentCat ? 'active' : ''}`;
+        btn.innerHTML = `${t.label}<br><small>${subText}</small>`;
+        btn.onclick = () => setCategory(catKey);
+        tabsEl.appendChild(btn);
+      });
+
+      const optBar = document.getElementById('locale-option-bar');
+      optBar.className = 'locale-option-bar';
+      optBar.innerHTML = '';
+
+      if (currentLang === 'en') {
+        optBar.classList.add('show');
+        optBar.innerHTML = `
+          <span>📏 Unit:</span>
+          <div class="unit-toggle-group">
+            <button class="unit-toggle-btn ${usUnitMode === 'us' ? 'active' : ''}" onclick="setUsUnitMode('us')">US (oz / fl oz)</button>
+            <button class="unit-toggle-btn ${usUnitMode === 'metric' ? 'active' : ''}" onclick="setUsUnitMode('metric')">Metric (100g / 100ml)</button>
+          </div>
+        `;
+      } else if (currentLang === 'ja') {
+        optBar.classList.add('show');
+        optBar.innerHTML = `
+          <label class="tax-label">
+            <input type="checkbox" ${jpIncludeTax ? 'checked' : ''} onchange="toggleJpTax(this.checked)" />
+            <span>🧾 税抜価格に消費税(+8%)を自動加算する</span>
+          </label>
+        `;
+      }
+
+      const container = document.getElementById('items-container');
+      container.innerHTML = '';
+
+      items.forEach((item, index) => {
+        const labelChar = String.fromCharCode(65 + index);
+        const card = document.createElement('div');
+        card.className = 'item-card';
+        card.id = `card-${item.id}`;
+
+        card.innerHTML = `
+          <div class="item-header">
+            <div class="item-label">
+              <span class="item-badge-char">${labelChar}</span>
+              <input type="text" class="name-input" placeholder="${L.namePlaceholder}"
+                value="${item.name}" oninput="updateField(${item.id}, 'name', this.value)" />
+            </div>
+            <span class="winner-tag">${L.winnerTag}</span>
+            ${items.length > 2 ? `<button class="btn-remove" onclick="removeItem(${item.id})">✕</button>` : ''}
+          </div>
+          <div class="input-grid">
+            <div class="field">
+              <label>${L.labelPrice}</label>
+              <input type="number" inputmode="decimal" step="any" placeholder="0"
+                value="${item.price}" oninput="updateField(${item.id}, 'price', this.value)" />
+            </div>
+            <div class="field">
+              <label>${L.labelVol(cfg.unitLabel)}</label>
+              <input type="number" inputmode="decimal" step="any" placeholder="${cfg.baseAmount === 1 && currentCat === 'count' ? '1' : '0'}"
+                value="${item.vol}" oninput="updateField(${item.id}, 'vol', this.value)" />
+            </div>
+            <div class="field">
+              <label>${L.labelQty}</label>
+              <input type="number" inputmode="numeric" placeholder="1"
+                value="${item.qty}" oninput="updateField(${item.id}, 'qty', this.value)" />
+            </div>
+          </div>
+          <div class="item-footer">
+            <span class="total-vol" id="total-${item.id}">${L.totalEmpty}</span>
+            <span class="unit-price" id="unit-${item.id}">${L.perUnitEmpty(cfg.baseText)}</span>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+
+      document.getElementById('btn-add').style.display = items.length >= 4 ? 'none' : 'block';
+      calculate();
+    }
+
+    function calculate() {
+      const L = I18N[currentLang];
+      const cfg = getCatConfig();
+      const validResults = [];
+
+      items.forEach((item, index) => {
+        const labelChar = String.fromCharCode(65 + index);
+        const displayName = item.name.trim() ? item.name.trim() : `${L.itemPrefix} ${labelChar}`;
+        let price = parseFloat(item.price);
+        if (currentLang === 'ja' && jpIncludeTax && price > 0) {
+          price = price * 1.08;
+        }
+        const vol = parseFloat(item.vol);
+        const qty = parseFloat(item.qty) || 1;
+
+        const cardEl = document.getElementById(`card-${item.id}`);
+        const totalEl = document.getElementById(`total-${item.id}`);
+        const unitEl = document.getElementById(`unit-${item.id}`);
+
+        cardEl.classList.remove('is-winner');
+
+        if (price > 0 && vol > 0 && qty > 0) {
+          const totalVol = vol * qty;
+          const unitPrice = (price / totalVol) * cfg.baseAmount;
+
+          totalEl.textContent = L.totalVol(totalVol, cfg.unitLabel);
+          let unitText = L.perUnit(cfg.baseText, L.formatCurrency(unitPrice));
+          if (cfg.showSub10 && currentLang !== 'en') {
+            const sub10 = (price / totalVol) * 10;
+            unitText += ` (10g: ${L.formatCurrency(sub10)})`;
+          }
+          unitEl.textContent = unitText;
+
+          validResults.push({
+            id: item.id,
+            name: displayName,
+            price,
+            totalVol,
+            unitPrice
+          });
+        } else {
+          totalEl.textContent = L.totalEmpty;
+          unitEl.textContent = L.perUnitEmpty(cfg.baseText);
+        }
+      });
+
+      const reportBox = document.getElementById('report-box');
+      const trapAlert = document.getElementById('trap-alert');
+      const barChart = document.getElementById('bar-chart');
+
+      if (validResults.length < 2) {
+        reportBox.classList.remove('show');
+        return;
+      }
+
+      validResults.sort((a, b) => a.unitPrice - b.unitPrice);
+      const winner = validResults[0];
+      const runnerUp = validResults[1];
+      const maxUnitPrice = validResults[validResults.length - 1].unitPrice;
+
+      document.getElementById(`card-${winner.id}`).classList.add('is-winner');
+
+      barChart.innerHTML = '';
+      validResults.forEach((res, idx) => {
+        const ratio = maxUnitPrice > 0 ? Math.max(15, Math.round((res.unitPrice / maxUnitPrice) * 100)) : 100;
+        const isWin = idx === 0;
+        barChart.innerHTML += `
+          <div class="bar-row">
+            <div class="bar-meta">
+              <span>${isWin ? '🏆 ' : ''}${res.name}</span>
+              <span style="font-family:var(--font-num);">${L.perUnit(cfg.baseText, L.formatCurrency(res.unitPrice))}</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill ${isWin ? 'winner' : ''}" style="width:${ratio}%"></div>
+            </div>
+          </div>
+        `;
+      });
+
+      const diffUnit = runnerUp.unitPrice - winner.unitPrice;
+      const savePercent = ((diffUnit / runnerUp.unitPrice) * 100).toFixed(1);
+      const scaleSave = (diffUnit / cfg.baseAmount) * cfg.compareScale;
+
+      const headlineEl = document.getElementById('report-headline');
+      const detailEl = document.getElementById('report-detail');
+
+      const tieThreshold = currentLang === 'en' ? 0.005 : 0.5;
+      if (Math.abs(diffUnit) < tieThreshold) {
+        headlineEl.innerHTML = L.tieHeadline;
+        detailEl.innerHTML = L.tieDetail(cfg.baseText, L.formatCurrency(winner.unitPrice));
+      } else {
+        headlineEl.innerHTML = L.winHeadline(winner.name, cfg.baseText, L.formatCurrency(diffUnit), savePercent);
+        detailEl.innerHTML = L.winDetail(
+          winner.name,
+          runnerUp.name,
+          cfg.baseText,
+          L.formatCurrency(winner.unitPrice),
+          L.formatCurrency(runnerUp.unitPrice),
+          cfg.compareScaleText,
+          L.formatCurrency(scaleSave)
+        );
+      }
+
+      const largestItem = [...validResults].sort((a, b) => b.totalVol - a.totalVol)[0];
+      if (largestItem.id !== winner.id && (largestItem.unitPrice - winner.unitPrice) >= tieThreshold) {
+        const trapDiff = largestItem.unitPrice - winner.unitPrice;
+        trapAlert.innerHTML = L.trapAlert(largestItem.name, cfg.baseText, L.formatCurrency(trapDiff));
+        trapAlert.classList.add('show');
+      } else {
+        trapAlert.classList.remove('show');
+      }
+
+      const keyword = encodeURIComponent(winner.name);
+      document.getElementById('affiliate-link').href = L.affiliateUrl(keyword);
+
+      reportBox.classList.add('show');
+    }
+
+    render();
+  </script>
+</body>
+</html>
