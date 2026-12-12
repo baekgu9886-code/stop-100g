@@ -3,6 +3,11 @@ html_code = """<!DOCTYPE html>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" id="meta-theme-color" content="#1C1410" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="멈춰! 100g" />
   <title>멈춰! 100g | ちょっと待って！100g | Stop! 100g</title>
   <meta name="description" content="100g, 100ml, oz 단위 가격 비교 및 대용량 함정 판독기. 한국어·일본어·영어 지원." />
   <style>
@@ -526,7 +531,158 @@ html_code = """<!DOCTYPE html>
       margin-top: 7px;
     }
 
-    /* 애드센스 대비 가이드·FAQ·개인정보처리방침 섹션 */
+    /* =========================================
+       신규 3종 영역 (홈 추가 안내 / 분석 그래프 / 피드백)
+       ========================================= */
+    .feature-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-card);
+      backdrop-filter: blur(10px);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    .feature-card h2 {
+      margin: 0 0 8px;
+      font-size: 15.5px;
+      font-weight: 900;
+      color: var(--text);
+    }
+    .feature-desc {
+      margin: 0 0 12px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .install-steps {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    @media (max-width: 420px) {
+      .install-steps { grid-template-columns: 1fr; }
+    }
+    .install-box {
+      background: var(--card-sub);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-input);
+      padding: 10px 12px;
+      font-size: 12px;
+    }
+    .install-box strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--primary);
+      font-size: 12.5px;
+    }
+    [data-theme="luxury"] .install-box strong { color: #92400E; }
+
+    .analytics-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .analytics-item {
+      background: var(--card-sub);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-input);
+      padding: 9px 11px;
+    }
+    .analytics-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 5px;
+    }
+    .analytics-track {
+      width: 100%;
+      height: 9px;
+      background: var(--card);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .analytics-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+    .analytics-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: var(--muted);
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .feedback-form {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .feedback-textarea {
+      width: 100%;
+      min-height: 76px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-input);
+      padding: 10px 12px;
+      font-size: 13px;
+      font-family: inherit;
+      color: var(--text);
+      background: var(--card-sub);
+      resize: vertical;
+      outline: none;
+    }
+    .feedback-textarea:focus { border-color: var(--primary); }
+    .feedback-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-submit-fb {
+      background: var(--primary);
+      color: var(--primary-text);
+      border: none;
+      border-radius: var(--radius-input);
+      padding: 9px 14px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .fb-status {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--winner);
+      min-height: 18px;
+    }
+    .fb-list {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .fb-entry {
+      background: var(--card-sub);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-input);
+      padding: 8px 10px;
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: flex-start;
+    }
+    .fb-entry-text { word-break: break-word; flex: 1; }
+    .fb-entry-time { font-size: 10.5px; color: var(--muted); white-space: nowrap; }
+
     .info-section {
       background: var(--card);
       border: 1.5px solid var(--border);
@@ -635,7 +791,47 @@ html_code = """<!DOCTYPE html>
       <div class="affiliate-notice" id="ui-affiliate-notice"></div>
     </div>
 
-    <!-- 애드센스 대비 안내·FAQ·개인정보처리방침 영역 -->
+    <!-- 1. 홈 화면에 추가 안내 -->
+    <section class="feature-card" id="install-guide-card">
+      <h2 id="ui-install-title"></h2>
+      <p class="feature-desc" id="ui-install-desc"></p>
+      <div class="install-steps">
+        <div class="install-box">
+          <strong id="ui-ios-title"></strong>
+          <span id="ui-ios-steps"></span>
+        </div>
+        <div class="install-box">
+          <strong id="ui-android-title"></strong>
+          <span id="ui-android-steps"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 많이 비교되는 항목/카테고리 분석 그래프 -->
+    <section class="feature-card" id="analytics-card">
+      <h2 id="ui-analytics-title"></h2>
+      <p class="feature-desc" id="ui-analytics-desc"></p>
+      <div class="analytics-list" id="analytics-list"></div>
+      <div class="analytics-meta-row">
+        <span id="ui-analytics-note"></span>
+        <span id="ui-analytics-total"></span>
+      </div>
+    </section>
+
+    <!-- 3. 고객 피드백 칸 -->
+    <section class="feature-card" id="feedback-card">
+      <h2 id="ui-feedback-title"></h2>
+      <p class="feature-desc" id="ui-feedback-desc"></p>
+      <div class="feedback-form">
+        <textarea class="feedback-textarea" id="feedback-input" maxlength="300"></textarea>
+        <div class="feedback-actions">
+          <span class="fb-status" id="fb-status"></span>
+          <button type="button" class="btn-submit-fb" id="btn-submit-fb" onclick="submitFeedback()"></button>
+        </div>
+      </div>
+      <div class="fb-list" id="fb-list"></div>
+    </section>
+
     <section class="info-section" id="info-section"></section>
   </div>
 
@@ -887,6 +1083,23 @@ html_code = """<!DOCTYPE html>
         adPlaceholder: '📢 하단 배너 광고 영역 (AdSense / AdFit)',
         affiliateUrl: (q) => `https://www.coupang.com/np/search?q=${q}`,
         formatCurrency: (val) => `${Math.round(val).toLocaleString('ko-KR')}원`,
+        installTitle: '📲 홈 화면에 추가해서 앱처럼 쓰기',
+        installDesc: '스토어 설치 없이 브라우저 바로가기로 추가하면 장보기 직전 5초 만에 열 수 있습니다.',
+        iosTitle: 'iPhone / iPad (Safari)',
+        iosSteps: '하단 공유 버튼(□↑) → 아래로 스크롤 → 「홈 화면에 추가」 선택',
+        androidTitle: 'Android (Chrome)',
+        androidSteps: '우측 상단 메뉴(⋮) → 「홈 화면에 추가」 또는 「앱 설치」 선택',
+        analyticsTitle: '📊 카테고리별 비교 활동 그래프',
+        analyticsDesc: '이 브라우저에서 기록된 카테고리별 비교 활동 비중입니다. (초기 기준값 포함)',
+        analyticsNote: '※ 내 기기 누적 기록 기준 (전체 방문자 분석은 GA4 연동 권장)',
+        analyticsCount: (n) => `총 ${n}회 비교 기록`,
+        feedbackTitle: '💬 피드백 남기기',
+        feedbackDesc: '추가했으면 하는 단위나 테마, 불편한 점을 남겨주세요.',
+        feedbackPlaceholder: '예: 100g당 가격을 소수점 첫째 자리까지 보고 싶어요.',
+        feedbackBtn: '의견 남기기',
+        fbEmptyMsg: '내용을 먼저 입력해 주세요.',
+        fbSavedMsg: '피드백이 이 브라우저에 저장되었습니다!',
+        fbListEmpty: '아직 등록된 피드백이 없습니다.',
         tabs: {
           meat: { label: '🥩 정육·반찬', sub: '(100g당)', unit: 'g', baseAmt: 100, baseText: '100g', scaleAmt: 1000, scaleText: '1kg(1,000g)', sub10: true },
           snack: { label: '🍪 과자·견과', sub: '(100g/10g)', unit: 'g', baseAmt: 100, baseText: '100g', scaleAmt: 1000, scaleText: '1kg(1,000g)', sub10: true },
@@ -912,517 +1125,737 @@ html_code = """<!DOCTYPE html>
           ]
         },
         infoHtml: `
-          <h2>멈춰! 100g 사용 가이드</h2>
-          <p>마트나 온라인 쇼핑몰에서 대용량·묶음 상품이 항상 저렴한 것은 아닙니다. 같은 기준 단위(100g, 100ml, 1개 또는 oz/fl oz)로 환산해야 실제 가격 차이를 정확히 알 수 있습니다.</p>
-          <h3>스마트 장보기 체크포인트</h3>
-          <ul>
-            <li><b>묶음 수량 반영:</b> 5개 묶음이나 6병 팩처럼 여러 개가 들어있다면 <code>1개 용량 × 수량</code>으로 총량을 계산해야 합니다.</li>
-            <li><b>대용량 역전 주의:</b> 프로모션 할인이나 소포장 특가 상품이 대용량보다 단위 가격이 더 낮은 경우가 종종 있습니다.</li>
-            <li><b>보관 및 소비 기한:</b> 신선식품이나 대용량 과자·음료는 다 먹지 못하고 남기면 오히려 손해가 될 수 있습니다.</li>
-          </ul>
+          <h2>📖 멈춰! 100g 사용 가이드 & FAQ</h2>
+          <p>장보기나 온라인 쇼핑에서 '대용량·묶음·할인' 문구만 보고 결제하기 전, 실제 <strong>단위 가격(100g·100ml·1개·oz)</strong>을 빠르게 비교하는 계산기입니다.</p>
           <h3>자주 묻는 질문 (FAQ)</h3>
           <ul>
-            <li><b>Q. 한국어·일본어·영어 전환이 가능한가요?</b> 상단 언어 버튼으로 언제든 전환할 수 있으며, 영어 모드에서는 US(oz/fl oz)와 Metric(100g/100ml)을 선택할 수 있습니다.</li>
-            <li><b>Q. 일본 소비세 계산도 되나요?</b> 일본어(JP) 모드에서 세전(税抜) 가격에 8% 소비세를 자동 가산하는 옵션을 제공합니다.</li>
+            <li><strong>Q. 대용량인데 왜 더 비싼 경우가 생기나요?</strong> 프로모션 소포장 할인이나 묶음 구성 차이 때문에 100g·100ml당 단가가 역전되는 경우가 흔합니다.</li>
+            <li><strong>Q. 피드백은 어디에 저장되나요?</strong> 현재 정적 페이지에서는 브라우저 로컬 저장소(<code>localStorage</code>)에 기록되며, 별도 폼/분석 도구를 연결해 확장할 수 있습니다.</li>
           </ul>
           <div class="policy-box">
-            <b>개인정보처리방침 및 이용 안내:</b> 본 웹앱은 입력한 가격·용량 데이터를 외부 서버로 전송·저장하지 않으며, 테마 선택값 등 기본 설정만 브라우저 로컬 환경에서 처리합니다. 광고 및 외부 쇼핑 제휴 링크 이용 시 해당 서비스의 쿠키 및 개인정보 정책이 적용될 수 있습니다.
+            <strong>개인정보처리방침 요약:</strong> 입력한 상품명·가격·용량 및 피드백 기록은 사용자 브라우저 내에서 처리되며, 광고 게재 시 쿠키 기반 맞춤형 광고가 표시될 수 있습니다.
           </div>
         `
       },
-
       ja: {
         themes: { luxury: '✨ ブラウン高級', cute: '🧸 キュート熊', digital: '👾 ハッキング' },
-        badge: '🚨 レジに行く前の5秒チェック',
+        badge: '🚨 決済前5秒チェック',
         title: 'ちょっと待って！<span>100g</span>',
-        subtitle: '大容量＝本当にお得？100gあたりの実質単価を即判定',
-        btnDemo: '⚡ サンプルで試す',
+        subtitle: '大容量＝本当にお得？100g・100ml・oz単価チェッカー',
+        btnDemo: '⚡ サンプル入力',
         btnReset: 'リセット',
-        btnAdd: '+ 比較商品を追加 (最大4つ)',
+        btnAdd: '+ 比較商品を追加（最大4つ）',
         itemPrefix: '商品',
-        namePlaceholder: '商品名 (任意)',
-        winnerTag: '🚨 お得No.1！',
-        labelPrice: '価格 (円)',
-        labelVol: (u) => `1個の容量 (${u})`,
-        labelQty: '数量 (個/本)',
+        namePlaceholder: '商品名（任意）',
+        winnerTag: '🚨 お得な勝者',
+        labelPrice: '支払価格（円）',
+        labelVol: (u) => `1個あたりの量（${u}）`,
+        labelQty: '数量（個）',
         totalVol: (v, u) => `合計 ${v.toLocaleString('ja-JP')}${u}`,
-        totalEmpty: '合計容量: -',
+        totalEmpty: '合計量: -',
         perUnit: (base, priceStr) => `${base}あたり ${priceStr}`,
         perUnitEmpty: (base) => `${base}あたり -円`,
-        reportTitle: '🚨 ちょっと待って！コスパ判定レポート',
-        tieHeadline: 'どちらも同じ単価です！',
-        tieDetail: (base, priceStr) => `どちらも<b>${base}あたり ${priceStr}</b>で同じコスパです。使いやすい方を選びましょう！`,
-        winHeadline: (name, base, diffStr, pct) => `<span style="color:var(--winner);">[${name}]</span> の勝ち！<br>${base}あたり <b>${diffStr} (${pct}%)</b> お得です。`,
+        reportTitle: '🚨 100gコスパ診断レポート',
+        tieHeadline: '2つの商品の単価は同じです！',
+        tieDetail: (base, priceStr) => `どちらも<b>${base}あたり ${priceStr}</b>で同条件です。保管しやすい方を選びましょう。`,
+        winHeadline: (name, base, diffStr, pct) => `<span style="color:var(--winner);">[${name}]</span> の勝ち！<br>${base}あたり <b>${diffStr}（${pct}%）</b> お得です。`,
         winDetail: (w, r, base, wPrice, rPrice, scaleText, scaleSaveStr) => `
           • 1位 <b>${w}</b>: ${base}あたり <b>${wPrice}</b><br>
           • 2位 <b>${r}</b>: ${base}あたり ${rPrice}<br>
-          👉 <b>${scaleText}</b> 買うと約 <b>${scaleSaveStr}</b> 節約できます！
+          👉 <b>${scaleText}</b> 換算で約 <b>${scaleSaveStr}</b> の差になります。
         `,
-        trapAlert: (name, base, diffStr) => `⚠️ 大容量の罠に注意！一番大きい <b>[${name}]</b> の方が${base}あたり <b>${diffStr} 割高</b>です！`,
-        affiliateBtn: '🛒 Amazon.co.jp で最安値をチェック →',
-        affiliateNotice: '※ Amazonアソシエイト・最安値検索リンク枠',
-        adPlaceholder: '📢 バナー広告枠 (Google AdSense)',
+        trapAlert: (name, base, diffStr) => `⚠️ 大容量の罠注意！一番大きい <b>[${name}]</b> の方が ${base}あたり <b>${diffStr} 高めです！</b>`,
+        affiliateBtn: '🛒 Amazonで価格をチェック →',
+        affiliateNotice: '※ ショッピング検索リンク枠',
+        adPlaceholder: '📢 下部バナー広告枠（AdSense）',
         affiliateUrl: (q) => `https://www.amazon.co.jp/s?k=${q}`,
         formatCurrency: (val) => `${Math.round(val).toLocaleString('ja-JP')}円`,
+        taxToggleLabel: '消費税 +8%（軽減税率）',
+        installTitle: '📲 ホーム画面に追加してアプリ感覚で使う',
+        installDesc: 'ストア不要でホーム画面に追加すると、買い物中にすぐ開けます。',
+        iosTitle: 'iPhone / iPad（Safari）',
+        iosSteps: '共有ボタン（□↑）→ 下にスクロール →「ホーム画面に追加」',
+        androidTitle: 'Android（Chrome）',
+        androidSteps: '右上メニュー（⋮）→「ホーム画面に追加」または「アプリをインストール」',
+        analyticsTitle: '📊 カテゴリ別比較グラフ',
+        analyticsDesc: 'このブラウザに記録されたカテゴリ別比較の割合です。',
+        analyticsNote: '※ 端末内記録ベース（全体アクセス解析はGA4連携を推奨）',
+        analyticsCount: (n) => `累計 ${n} 回比較`,
+        feedbackTitle: '💬 フィードバックを送る',
+        feedbackDesc: '欲しい機能や単位、改善してほしい点をお知らせください。',
+        feedbackPlaceholder: '例：食品の軽減税率8%計算が便利です。',
+        feedbackBtn: '送信する',
+        fbEmptyMsg: 'メッセージを入力してください。',
+        fbSavedMsg: 'ブラウザにフィードバックを保存しました！',
+        fbListEmpty: 'まだフィードバックはありません。',
         tabs: {
-          meat: { label: '🥩 精肉・惣菜', sub: '(100g)', unit: 'g', baseAmt: 100, baseText: '100g', scaleAmt: 1000, scaleText: '1kg(1,000g)', sub10: false },
-          snack: { label: '🍪 お菓子・袋', sub: '(100g/10g)', unit: 'g', baseAmt: 100, baseText: '100g', scaleAmt: 1000, scaleText: '1kg(1,000g)', sub10: true },
-          drink: { label: '🥤 飲料・牛乳', sub: '(100ml)', unit: 'ml', baseAmt: 100, baseText: '100ml', scaleAmt: 1000, scaleText: '1L(1,000ml)', sub10: false },
-          count: { label: '🍜 麺・卵・個数', sub: '(1個あたり)', unit: '個', baseAmt: 1, baseText: '1個', scaleAmt: 20, scaleText: '20個', sub10: false }
+          meat: { label: '🥩 精肉・惣菜', sub: '(100g)', unit: 'g', baseAmt: 100, baseText: '100g', scaleAmt: 1000, scaleText: '1kg', sub10: true },
+          snack: { label: '🍪 お菓子・ナッツ', sub: '(100g)', unit: 'g', baseAmt: 100, baseText: '100g', scaleAmt: 1000, scaleText: '1kg', sub10: true },
+          drink: { label: '🥤 飲料・牛乳', sub: '(100ml)', unit: 'ml', baseAmt: 100, baseText: '100ml', scaleAmt: 1000, scaleText: '1L', sub10: false },
+          count: { label: '🍜 麺類・卵', sub: '(1個)', unit: '個', baseAmt: 1, baseText: '1個', scaleAmt: 20, scaleText: '20個', sub10: false }
         },
         demos: {
           meat: [
-            { name: '通常パック 豚バラ', price: 598, vol: 300, qty: 1 },
-            { name: 'ジャンボパック 豚バラ', price: 1580, vol: 900, qty: 1 }
+            { name: 'スーパー豚バラ 600g', price: 980, vol: 600, qty: 1 },
+            { name: '大容量パック 1.5kg', price: 2580, vol: 1500, qty: 1 }
           ],
           snack: [
-            { name: 'ファミリーパック大袋', price: 398, vol: 240, qty: 1 },
-            { name: '通常サイズ 3袋まとめ', price: 330, vol: 85, qty: 3 }
+            { name: '徳用大袋 900g', price: 1280, vol: 900, qty: 1 },
+            { name: '4連パック 120g×4', price: 540, vol: 120, qty: 4 }
           ],
           drink: [
-            { name: '500ml × 24本ケース', price: 1980, vol: 500, qty: 24 },
-            { name: '2L × 6本ケース', price: 798, vol: 2000, qty: 6 }
+            { name: '500ml×24本ケース', price: 2160, vol: 500, qty: 24 },
+            { name: '2L×6本ケース', price: 1140, vol: 2000, qty: 6 }
           ],
           count: [
-            { name: '5食パック袋麺', price: 458, vol: 1, qty: 5 },
-            { name: '30食箱買いケース', price: 2480, vol: 1, qty: 30 }
+            { name: '袋麺 5食パック', price: 498, vol: 1, qty: 5 },
+            { name: 'ケース 30食', price: 2880, vol: 1, qty: 30 }
           ]
         },
         infoHtml: `
-          <h2>ちょっと待って！100g 使い方ガイド</h2>
-          <p>スーパーやネット通販では、大容量パックやまとめ買いが常に最安とは限りません。100g・100ml・1個などの基準単価に換算して比べることで、本当にお得な商品を見分けやすくなります。</p>
-          <h3>お買い物チェックのポイント</h3>
+          <h2>📖 ちょっと待って！100g ガイド＆FAQ</h2>
+          <p>スーパーやネット通販で「大容量」「特売」を見る前に、<b>100g・100ml・1個あたり単価</b>を比較できるツールです。</p>
+          <h3>よくある質問（FAQ）</h3>
           <ul>
-            <li><b>数量と容量の掛け算：</b>ケース買いや複数パックは「1個の容量 × 数量」で合計量を把握しましょう。</li>
-            <li><b>消費税(8%)の確認：</b>税抜表示の価格を比較する際は、8%加算オプションを活用すると実質支払額に近づきます。</li>
-            <li><b>使い切れる量か確認：</b>生鮮食品やお菓子などは賞味期限や保管スペースもあわせて考慮してください。</li>
+            <li><b>Q. ＋8%税込み切り替えとは？</b> 飲食料品などの軽減税率8%を仮定して税込換算できるオプションです。</li>
+            <li><b>Q. フィードバックはどこに保存されますか？</b> 現在の静的構成ではブラウザのローカルストレージ（<code>localStorage</code>）に保存されます。</li>
           </ul>
           <div class="policy-box">
-            <b>プライバシーポリシー・ご案内：</b>入力された数値データは外部サーバーへ送信されず、表示テーマなどの設定はブラウザ内にのみ保持されます。広告や外部リンク先では各サービスのCookieおよびプライバシー規約が適用されます。
+            <b>プライバシー概要：</b>入力値やフィードバックはブラウザ内で処理され、広告配信時にはCookie等が利用される場合があります。
           </div>
         `
       },
-
       en: {
         themes: { luxury: '✨ Brown Lux', cute: '🧸 Cute Bear', digital: '👾 Cyber Hack' },
-        badge: '🚨 5-Sec Check Before You Buy',
+        badge: '🚨 5-Sec Checkout Check',
         title: 'Stop! <span>100g</span>',
-        subtitle: 'Is bulk really cheaper? Instant grocery unit-price checker',
-        btnDemo: '⚡ Try Sample Data',
+        subtitle: 'Is bulk really cheaper? Unit price & oz/fl oz checker',
+        btnDemo: '⚡ Fill Sample Data',
         btnReset: 'Reset',
-        btnAdd: '+ Add Item to Compare (Max 4)',
+        btnAdd: '+ Add Item (Up to 4)',
         itemPrefix: 'Item',
         namePlaceholder: 'Item name (optional)',
-        winnerTag: '🚨 Best Value!',
+        winnerTag: '🚨 Better Value',
         labelPrice: 'Price ($)',
-        labelVol: (u) => `Size (${u})`,
-        labelQty: 'Qty (pack)',
-        totalVol: (v, u) => `Total: ${v.toLocaleString('en-US')} ${u}`,
+        labelVol: (u) => `Size per unit (${u})`,
+        labelQty: 'Qty',
+        totalVol: (v, u) => `Total ${v.toLocaleString('en-US')} ${u}`,
         totalEmpty: 'Total size: -',
         perUnit: (base, priceStr) => `${priceStr} / ${base}`,
-        perUnitEmpty: (base) => `$- / ${base}`,
-        reportTitle: '🚨 Stop! Unit Price Verdict',
+        perUnitEmpty: (base) => `- / ${base}`,
+        reportTitle: '🚨 Unit Value Report',
         tieHeadline: 'Both items have the exact same unit price!',
-        tieDetail: (base, priceStr) => `Both cost <b>${priceStr} per ${base}</b>. Pick whichever size fits your pantry best!`,
-        winHeadline: (name, base, diffStr, pct) => `<span style="color:var(--winner);">[${name}]</span> Wins!<br>Cheaper by <b>${diffStr}/${base} (${pct}% off)</b>.`,
+        tieDetail: (base, priceStr) => `Both come out to <b>${priceStr} per ${base}</b>. Pick whichever fits your storage best.`,
+        winHeadline: (name, base, diffStr, pct) => `<span style="color:var(--winner);">[${name}]</span> Wins!<br><b>${diffStr} (${pct}%)</b> cheaper per ${base}.`,
         winDetail: (w, r, base, wPrice, rPrice, scaleText, scaleSaveStr) => `
           • #1 <b>${w}</b>: <b>${wPrice}</b> / ${base}<br>
           • #2 <b>${r}</b>: ${rPrice} / ${base}<br>
-          👉 Buying <b>${scaleText}</b> saves you about <b>${scaleSaveStr}</b>!
+          👉 At <b>${scaleText}</b>, you save about <b>${scaleSaveStr}</b>!
         `,
-        trapAlert: (name, base, diffStr) => `⚠️ Bulk Trap Alert! The largest pack <b>[${name}]</b> actually costs <b>${diffStr}/${base} MORE!</b>`,
-        affiliateBtn: '🛒 Check Best Bulk Deals on Amazon →',
-        affiliateNotice: '※ Amazon Associates / Best Deal Search Link Slot',
-        adPlaceholder: '📢 Ad Banner Space (Google AdSense)',
+        trapAlert: (name, base, diffStr) => `⚠️ Bulk Trap Alert! The largest option <b>[${name}]</b> actually costs <b>${diffStr} more</b> per ${base}!`,
+        affiliateBtn: '🛒 Check Prices on Amazon →',
+        affiliateNotice: '※ Shopping search link slot',
+        adPlaceholder: '📢 Bottom Banner Ad Slot (AdSense)',
         affiliateUrl: (q) => `https://www.amazon.com/s?k=${q}`,
         formatCurrency: (val) => `$${val.toFixed(2)}`,
+        installTitle: '📲 Add to Home Screen Like an App',
+        installDesc: 'Save a shortcut to your home screen for quick checks right in the grocery aisle.',
+        iosTitle: 'iPhone / iPad (Safari)',
+        iosSteps: 'Tap Share (□↑) → Scroll down → Tap “Add to Home Screen”',
+        androidTitle: 'Android (Chrome)',
+        androidSteps: 'Tap Menu (⋮) → Tap “Add to Home screen” or “Install app”',
+        analyticsTitle: '📊 Category Comparison Chart',
+        analyticsDesc: 'Breakdown of comparisons logged in this browser (includes baseline sample counts).',
+        analyticsNote: '※ Local browser stats (use GA4 for full site-wide traffic)',
+        analyticsCount: (n) => `${n} total comparisons`,
+        feedbackTitle: '💬 Leave Feedback',
+        feedbackDesc: 'Share unit ideas, theme requests, or bugs you noticed.',
+        feedbackPlaceholder: 'e.g., Adding fl oz for beverages would be super helpful.',
+        feedbackBtn: 'Submit Feedback',
+        fbEmptyMsg: 'Please enter a note first.',
+        fbSavedMsg: 'Saved to this browser!',
+        fbListEmpty: 'No feedback saved yet.',
         tabs: {
-          meat: { label: '🥩 Meat & Deli', subMetric: '(100g)', subUs: '(per oz)', unitMetric: 'g', unitUs: 'oz', baseMetric: 100, baseUs: 1, baseTextMetric: '100g', baseTextUs: 'oz', scaleMetric: 1000, scaleUs: 16, scaleTextMetric: '1kg (1,000g)', scaleTextUs: '1 lb (16 oz)', sub10: false },
-          snack: { label: '🍪 Snacks', subMetric: '(100g)', subUs: '(per oz)', unitMetric: 'g', unitUs: 'oz', baseMetric: 100, baseUs: 1, baseTextMetric: '100g', baseTextUs: 'oz', scaleMetric: 1000, scaleUs: 16, scaleTextMetric: '1kg (1,000g)', scaleTextUs: '1 lb (16 oz)', sub10: false },
-          drink: { label: '🥤 Drinks', subMetric: '(100ml)', subUs: '(fl oz)', unitMetric: 'ml', unitUs: 'fl oz', baseMetric: 100, baseUs: 1, baseTextMetric: '100ml', baseTextUs: 'fl oz', scaleMetric: 1000, scaleUs: 64, scaleTextMetric: '1L (1,000ml)', scaleTextUs: 'Half Gallon (64 fl oz)', sub10: false },
-          count: { label: '🍜 Count/Eggs', subMetric: '(each)', subUs: '(each)', unitMetric: 'ea', unitUs: 'ea', baseMetric: 1, baseUs: 1, baseTextMetric: 'ea', baseTextUs: 'ea', scaleMetric: 24, scaleUs: 24, scaleTextMetric: '24-pack', scaleTextUs: '24-pack', sub10: false }
+          meat: { label: '🥩 Meat & Deli', sub: '(100g / oz)', unit: 'g', baseAmt: 100, baseText: '100g', scaleAmt: 1000, scaleText: '1kg', sub10: false },
+          snack: { label: '🍪 Snacks', sub: '(100g / oz)', unit: 'g', baseAmt: 100, baseText: '100g', scaleAmt: 1000, scaleText: '1kg', sub10: false },
+          drink: { label: '🥤 Drinks', sub: '(100ml / fl oz)', unit: 'ml', baseAmt: 100, baseText: '100ml', scaleAmt: 1000, scaleText: '1L', sub10: false },
+          count: { label: '🥚 Count / Pack', sub: '(per unit)', unit: 'ct', baseAmt: 1, baseText: '1 ct', scaleAmt: 24, scaleText: '24 ct', sub10: false }
         },
         demos: {
           meat: [
-            { name: 'Regular Pack Chicken', price: 8.99, vol: 16, qty: 1 },
-            { name: 'Family Value Pack', price: 19.99, vol: 48, qty: 1 }
+            { name: 'Standard Pack (16 oz)', price: 7.99, vol: 453.592, qty: 1 },
+            { name: 'Family Bulk Pack (48 oz)', price: 25.49, vol: 1360.777, qty: 1 }
           ],
           snack: [
-            { name: 'Party Size Bag', price: 6.49, vol: 18, qty: 1 },
-            { name: '4-Pack Multipack', price: 4.99, vol: 3.5, qty: 4 }
+            { name: 'Bulk Tub (32 oz)', price: 11.99, vol: 907.185, qty: 1 },
+            { name: '6-Pack Pouches (1.5 oz×6)', price: 4.49, vol: 42.524, qty: 6 }
           ],
           drink: [
-            { name: '12-Pack Cans (12 fl oz)', price: 7.99, vol: 12, qty: 12 },
-            { name: '6-Pack Bottles (16.9 fl oz)', price: 5.49, vol: 16.9, qty: 6 }
+            { name: '12-Pack Cans (12 fl oz×12)', price: 7.49, vol: 354.882, qty: 12 },
+            { name: '24-Pack Case (16.9 fl oz×24)', price: 13.99, vol: 499.792, qty: 24 }
           ],
           count: [
-            { name: '12-Count Carton Eggs', price: 4.29, vol: 1, qty: 12 },
-            { name: '30-Count Value Flat', price: 8.99, vol: 1, qty: 30 }
+            { name: '12-Count Carton', price: 4.29, vol: 1, qty: 12 },
+            { name: '24-Count Crate', price: 9.49, vol: 1, qty: 24 }
           ]
         },
         infoHtml: `
-          <h2>How Stop! 100g Helps You Shop Smarter</h2>
-          <p>Larger packages or multipacks are not always cheaper per unit. Comparing normalized unit prices—such as per oz, fl oz, 100g, or 100ml—reveals the true value before you check out.</p>
-          <h3>Tips to Avoid Bulk Traps</h3>
+          <h2>📖 Stop! 100g Guide & FAQ</h2>
+          <p>Compare true unit prices before checkout so big "value" packs don't quietly cost more per gram, ounce, or item.</p>
+          <h3>FAQ</h3>
           <ul>
-            <li><b>Multiply multipacks:</b> Enter individual item size and pack quantity so total volume is calculated accurately.</li>
-            <li><b>Watch promotional pricing:</b> Smaller packs or temporary sales can beat family-size prices per unit.</li>
-            <li><b>Factor in shelf life:</b> Only buy bulk quantities you can realistically finish before spoilage.</li>
+            <li><b>Q. Does it support ounces?</b> Yes—switch to <code>oz</code> or <code>fl oz</code> in English mode for weight or liquid volume.</li>
+            <li><b>Q. Where is feedback stored?</b> Saved locally in your browser (<code>localStorage</code>) on this static page.</li>
           </ul>
           <div class="policy-box">
-            <b>Privacy Notice:</b> All price and size inputs are calculated locally in your browser without uploading your entries to an external server. Display preferences may be stored locally, and third-party ad or retail links follow their respective privacy policies.
+            <b>Privacy Note:</b> Inputs and local feedback stay in your browser; display ads may use cookies when active.
           </div>
         `
       }
     };
 
-    function detectInitialLang() {
-      const navLang = (navigator.language || 'ko').toLowerCase();
-      if (navLang.startsWith('ja')) return 'ja';
-      if (navLang.startsWith('en')) return 'en';
-      return 'ko';
-    }
+    const THEME_META_COLORS = {
+      luxury: '#1C1410',
+      cute: '#FFF0F5',
+      digital: '#050911'
+    };
 
-    let currentLang = detectInitialLang();
-    let currentTheme = localStorage.getItem('stop100g_theme') || 'luxury';
-    let currentCat = 'meat';
-    let usUnitMode = 'us';
-    let jpIncludeTax = false;
+    const OZ_TO_G = 28.349523125;
+    const FL_OZ_TO_ML = 29.5735295625;
+    const STORAGE_ANALYTICS_KEY = 'stop100g_cat_stats_v1';
+    const STORAGE_FEEDBACK_KEY = 'stop100g_feedback_v1';
+
+    let currentLang = 'ko';
+    let currentTab = 'meat';
+    let useImperialOz = false;
+    let jpTax8 = false;
+    let lastLoggedSignature = '';
+
+    let categoryStats = loadCategoryStats();
+    let feedbackItems = loadFeedback();
 
     let items = [
-      { id: 1, name: '', price: '', vol: '', qty: 1 },
-      { id: 2, name: '', price: '', vol: '', qty: 1 }
+      { id: 1, name: '', price: '', vol: '', qty: '1' },
+      { id: 2, name: '', price: '', vol: '', qty: '1' }
     ];
     let nextId = 3;
 
-    function setTheme(theme) {
-      currentTheme = theme;
-      document.body.setAttribute('data-theme', theme);
-      localStorage.setItem('stop100g_theme', theme);
-      ['luxury', 'cute', 'digital'].forEach(t => {
-        document.getElementById(`btn-theme-${t}`).classList.toggle('active', t === theme);
-      });
+    function loadCategoryStats() {
+      const defaults = { meat: 14, snack: 11, drink: 9, count: 7 };
+      try {
+        const raw = localStorage.getItem(STORAGE_ANALYTICS_KEY);
+        if (!raw) return defaults;
+        const parsed = JSON.parse(raw);
+        return {
+          meat: Number(parsed.meat) >= 0 ? Number(parsed.meat) : defaults.meat,
+          snack: Number(parsed.snack) >= 0 ? Number(parsed.snack) : defaults.snack,
+          drink: Number(parsed.drink) >= 0 ? Number(parsed.drink) : defaults.drink,
+          count: Number(parsed.count) >= 0 ? Number(parsed.count) : defaults.count
+        };
+      } catch (e) {
+        return defaults;
+      }
     }
 
-    function getCatConfig() {
-      const t = I18N[currentLang].tabs[currentCat];
-      if (currentLang === 'en') {
-        const isUs = usUnitMode === 'us';
-        return {
-          unitLabel: isUs ? t.unitUs : t.unitMetric,
-          baseAmount: isUs ? t.baseUs : t.baseMetric,
-          baseText: isUs ? t.baseTextUs : t.baseTextMetric,
-          compareScale: isUs ? t.scaleUs : t.scaleMetric,
-          compareScaleText: isUs ? t.scaleTextUs : t.scaleTextMetric,
-          showSub10: false
-        };
+    function saveCategoryStats() {
+      try {
+        localStorage.setItem(STORAGE_ANALYTICS_KEY, JSON.stringify(categoryStats));
+      } catch (e) {}
+    }
+
+    function loadFeedback() {
+      try {
+        const raw = localStorage.getItem(STORAGE_FEEDBACK_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
       }
-      return {
-        unitLabel: t.unit,
-        baseAmount: t.baseAmt,
-        baseText: t.baseText,
-        compareScale: t.scaleAmt,
-        compareScaleText: t.scaleText,
-        showSub10: t.sub10
-      };
+    }
+
+    function saveFeedback() {
+      try {
+        localStorage.setItem(STORAGE_FEEDBACK_KEY, JSON.stringify(feedbackItems));
+      } catch (e) {}
+    }
+
+    function setTheme(themeName) {
+      document.body.setAttribute('data-theme', themeName);
+      const metaTheme = document.getElementById('meta-theme-color');
+      if (metaTheme && THEME_META_COLORS[themeName]) {
+        metaTheme.setAttribute('content', THEME_META_COLORS[themeName]);
+      }
+      document.querySelectorAll('#theme-switch .switch-btn').forEach(btn => btn.classList.remove('active'));
+      const target = document.getElementById(`btn-theme-${themeName}`);
+      if (target) target.classList.add('active');
     }
 
     function setLang(lang) {
       currentLang = lang;
-      render();
+      document.documentElement.lang = lang;
+      ['ko', 'ja', 'en'].forEach(l => {
+        const el = document.getElementById(`btn-lang-${l}`);
+        if (el) el.classList.toggle('active', l === lang);
+      });
+      if (lang !== 'en') useImperialOz = false;
+      if (lang !== 'ja') jpTax8 = false;
+      renderStaticUI();
+      renderLocaleOptionBar();
+      renderItems();
+      renderAnalyticsChart();
+      renderFeedbackList();
+      calculate();
     }
 
-    function setCategory(cat) {
-      currentCat = cat;
-      render();
+    function getUnitConfig() {
+      const t = I18N[currentLang];
+      const tab = t.tabs[currentTab];
+      if (currentLang === 'en' && useImperialOz && (currentTab === 'meat' || currentTab === 'snack')) {
+        return {
+          unitLabel: 'oz',
+          baseText: '1 oz',
+          scaleText: '16 oz (1 lb)',
+          toCanonical: (v) => v * OZ_TO_G,
+          fromCanonicalPerUnit: (perGram) => perGram * OZ_TO_G,
+          fromCanonicalScale: (perGram) => perGram * (16 * OZ_TO_G),
+          formatVol: (v) => Number(v.toFixed(2))
+        };
+      }
+      if (currentLang === 'en' && useImperialOz && currentTab === 'drink') {
+        return {
+          unitLabel: 'fl oz',
+          baseText: '1 fl oz',
+          scaleText: '128 fl oz (1 gal)',
+          toCanonical: (v) => v * FL_OZ_TO_ML,
+          fromCanonicalPerUnit: (perMl) => perMl * FL_OZ_TO_ML,
+          fromCanonicalScale: (perMl) => perMl * (128 * FL_OZ_TO_ML),
+          formatVol: (v) => Number(v.toFixed(2))
+        };
+      }
+      return {
+        unitLabel: tab.unit,
+        baseText: tab.baseText,
+        scaleText: tab.scaleText,
+        toCanonical: (v) => v,
+        fromCanonicalPerUnit: (perCanon) => perCanon * tab.baseAmt,
+        fromCanonicalScale: (perCanon) => perCanon * tab.scaleAmt,
+        formatVol: (v) => v
+      };
     }
 
-    function setUsUnitMode(mode) {
-      usUnitMode = mode;
-      render();
+    function applyTax(price) {
+      if (currentLang === 'ja' && jpTax8) return price * 1.08;
+      return price;
+    }
+
+    function renderStaticUI() {
+      const t = I18N[currentLang];
+      document.getElementById('btn-theme-luxury').textContent = t.themes.luxury;
+      document.getElementById('btn-theme-cute').textContent = t.themes.cute;
+      document.getElementById('btn-theme-digital').textContent = t.themes.digital;
+
+      document.getElementById('ui-badge').textContent = t.badge;
+      document.getElementById('ui-title').innerHTML = t.title;
+      document.getElementById('ui-subtitle').textContent = t.subtitle;
+      document.getElementById('ui-btn-demo').textContent = t.btnDemo;
+      document.getElementById('ui-btn-reset').textContent = t.btnReset;
+      document.getElementById('btn-add').textContent = t.btnAdd;
+      document.getElementById('ui-report-title').textContent = t.reportTitle;
+      document.getElementById('affiliate-link').textContent = t.affiliateBtn;
+      document.getElementById('ui-affiliate-notice').textContent = t.affiliateNotice;
+      document.getElementById('ui-ad-placeholder').textContent = t.adPlaceholder;
+
+      document.getElementById('ui-install-title').textContent = t.installTitle;
+      document.getElementById('ui-install-desc').textContent = t.installDesc;
+      document.getElementById('ui-ios-title').textContent = t.iosTitle;
+      document.getElementById('ui-ios-steps').textContent = t.iosSteps;
+      document.getElementById('ui-android-title').textContent = t.androidTitle;
+      document.getElementById('ui-android-steps').textContent = t.androidSteps;
+
+      document.getElementById('ui-analytics-title').textContent = t.analyticsTitle;
+      document.getElementById('ui-analytics-desc').textContent = t.analyticsDesc;
+      document.getElementById('ui-analytics-note').textContent = t.analyticsNote;
+
+      document.getElementById('ui-feedback-title').textContent = t.feedbackTitle;
+      document.getElementById('ui-feedback-desc').textContent = t.feedbackDesc;
+      document.getElementById('feedback-input').placeholder = t.feedbackPlaceholder;
+      document.getElementById('btn-submit-fb').textContent = t.feedbackBtn;
+
+      document.getElementById('info-section').innerHTML = t.infoHtml;
+
+      const tabsEl = document.getElementById('ui-tabs');
+      const tabKeys = ['meat', 'snack', 'drink', 'count'];
+      tabsEl.innerHTML = tabKeys.map(k => {
+        const info = t.tabs[k];
+        const activeClass = k === currentTab ? 'active' : '';
+        return `<button class="tab-btn ${activeClass}" onclick="selectTab('${k}')">${info.label}<br><span style="font-size:10.5px;opacity:0.85;">${info.sub}</span></button>`;
+      }).join('');
+    }
+
+    function renderLocaleOptionBar() {
+      const bar = document.getElementById('locale-option-bar');
+      if (currentLang === 'en' && currentTab !== 'count') {
+        const isVolTab = currentTab === 'drink';
+        const metricLabel = isVolTab ? 'mL' : 'g';
+        const imperialLabel = isVolTab ? 'fl oz' : 'oz';
+        bar.className = 'locale-option-bar show';
+        bar.innerHTML = `
+          <span>Unit System</span>
+          <div class="unit-toggle-group">
+            <button type="button" class="unit-toggle-btn ${!useImperialOz ? 'active' : ''}" onclick="setImperialOz(false)">${metricLabel}</button>
+            <button type="button" class="unit-toggle-btn ${useImperialOz ? 'active' : ''}" onclick="setImperialOz(true)">${imperialLabel}</button>
+          </div>
+        `;
+      } else if (currentLang === 'ja') {
+        bar.className = 'locale-option-bar show';
+        bar.innerHTML = `
+          <span>税率オプション</span>
+          <label class="tax-label">
+            <input type="checkbox" ${jpTax8 ? 'checked' : ''} onchange="toggleJpTax(this.checked)" />
+            <span>${I18N.ja.taxToggleLabel}</span>
+          </label>
+        `;
+      } else {
+        bar.className = 'locale-option-bar';
+        bar.innerHTML = '';
+      }
+    }
+
+    function setImperialOz(val) {
+      useImperialOz = val;
+      renderLocaleOptionBar();
+      renderItems();
+      calculate();
     }
 
     function toggleJpTax(checked) {
-      jpIncludeTax = checked;
+      jpTax8 = checked;
       calculate();
+    }
+
+    function selectTab(tabKey) {
+      currentTab = tabKey;
+      lastLoggedSignature = '';
+      renderStaticUI();
+      renderLocaleOptionBar();
+      renderItems();
+      renderAnalyticsChart();
+      calculate();
+    }
+
+    function renderItems() {
+      const t = I18N[currentLang];
+      const uCfg = getUnitConfig();
+      const container = document.getElementById('items-container');
+
+      container.innerHTML = items.map((item, idx) => {
+        const badgeChar = String.fromCharCode(65 + idx);
+        const removeBtn = items.length > 2
+          ? `<button type="button" class="btn-remove" onclick="removeItem(${item.id})" aria-label="Remove">×</button>`
+          : '';
+        return `
+          <div class="item-card" id="card-${item.id}">
+            <div class="item-header">
+              <div class="item-label">
+                <span class="item-badge-char">${badgeChar}</span>
+                <input
+                  type="text"
+                  class="name-input"
+                  value="${escapeAttr(item.name)}"
+                  placeholder="${t.itemPrefix} ${badgeChar} · ${t.namePlaceholder}"
+                  oninput="updateField(${item.id}, 'name', this.value)"
+                />
+              </div>
+              <span class="winner-tag">${t.winnerTag}</span>
+              ${removeBtn}
+            </div>
+            <div class="input-grid">
+              <div class="field">
+                <label>${t.labelPrice}</label>
+                <input type="number" step="any" min="0" inputmode="decimal" value="${item.price}" oninput="updateField(${item.id}, 'price', this.value)" />
+              </div>
+              <div class="field">
+                <label>${t.labelVol(uCfg.unitLabel)}</label>
+                <input type="number" step="any" min="0" inputmode="decimal" value="${item.vol}" oninput="updateField(${item.id}, 'vol', this.value)" />
+              </div>
+              <div class="field">
+                <label>${t.labelQty}</label>
+                <input type="number" step="1" min="1" inputmode="numeric" value="${item.qty}" oninput="updateField(${item.id}, 'qty', this.value)" />
+              </div>
+            </div>
+            <div class="item-footer">
+              <span class="total-vol" id="total-${item.id}">${t.totalEmpty}</span>
+              <span class="unit-price" id="unit-${item.id}">${t.perUnitEmpty(uCfg.baseText)}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function escapeAttr(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
     }
 
     function addItem() {
       if (items.length >= 4) return;
-      items.push({ id: nextId++, name: '', price: '', vol: '', qty: 1 });
-      render();
+      items.push({ id: nextId++, name: '', price: '', vol: '', qty: '1' });
+      renderItems();
+      calculate();
     }
 
     function removeItem(id) {
       if (items.length <= 2) return;
-      items = items.filter(item => item.id !== id);
-      render();
+      items = items.filter(it => it.id !== id);
+      renderItems();
+      calculate();
     }
 
     function updateField(id, field, value) {
-      const target = items.find(item => item.id === id);
+      const target = items.find(it => it.id === id);
       if (!target) return;
       target[field] = value;
       calculate();
     }
 
     function loadDemo() {
-      const demoData = I18N[currentLang].demos[currentCat];
-      items = demoData.map((d, idx) => ({
-        id: idx + 1,
+      const t = I18N[currentLang];
+      const demos = t.demos[currentTab] || t.demos.meat;
+      useImperialOz = false;
+      nextId = 1;
+      items = demos.map((d, i) => ({
+        id: nextId++,
         name: d.name,
-        price: d.price,
-        vol: d.vol,
-        qty: d.qty
+        price: String(d.price),
+        vol: String(d.vol),
+        qty: String(d.qty)
       }));
-      nextId = items.length + 1;
-      render();
+      lastLoggedSignature = '';
+      renderLocaleOptionBar();
+      renderItems();
+      calculate();
     }
 
     function resetAll() {
       items = [
-        { id: 1, name: '', price: '', vol: '', qty: 1 },
-        { id: 2, name: '', price: '', vol: '', qty: 1 }
+        { id: 1, name: '', price: '', vol: '', qty: '1' },
+        { id: 2, name: '', price: '', vol: '', qty: '1' }
       ];
       nextId = 3;
-      render();
-    }
-
-    function render() {
-      const L = I18N[currentLang];
-      const cfg = getCatConfig();
-
-      document.body.setAttribute('data-theme', currentTheme);
-      ['luxury', 'cute', 'digital'].forEach(t => {
-        const btn = document.getElementById(`btn-theme-${t}`);
-        btn.textContent = L.themes[t];
-        btn.classList.toggle('active', t === currentTheme);
-      });
-
-      ['ko', 'ja', 'en'].forEach(code => {
-        document.getElementById(`btn-lang-${code}`).classList.toggle('active', code === currentLang);
-      });
-
-      document.getElementById('ui-badge').textContent = L.badge;
-      document.getElementById('ui-title').innerHTML = L.title;
-      document.getElementById('ui-subtitle').textContent = L.subtitle;
-      document.getElementById('ui-btn-demo').textContent = L.btnDemo;
-      document.getElementById('ui-btn-reset').textContent = L.btnReset;
-      document.getElementById('btn-add').textContent = L.btnAdd;
-      document.getElementById('ui-report-title').textContent = L.reportTitle;
-      document.getElementById('affiliate-link').textContent = L.affiliateBtn;
-      document.getElementById('ui-affiliate-notice').textContent = L.affiliateNotice;
-      document.getElementById('ui-ad-placeholder').textContent = L.adPlaceholder;
-      document.getElementById('info-section').innerHTML = L.infoHtml;
-
-      const tabsEl = document.getElementById('ui-tabs');
-      tabsEl.innerHTML = '';
-      ['meat', 'snack', 'drink', 'count'].forEach(catKey => {
-        const t = L.tabs[catKey];
-        const subText = currentLang === 'en' ? (usUnitMode === 'us' ? t.subUs : t.subMetric) : t.sub;
-        const btn = document.createElement('button');
-        btn.className = `tab-btn ${catKey === currentCat ? 'active' : ''}`;
-        btn.innerHTML = `${t.label}<br><small>${subText}</small>`;
-        btn.onclick = () => setCategory(catKey);
-        tabsEl.appendChild(btn);
-      });
-
-      const optBar = document.getElementById('locale-option-bar');
-      optBar.className = 'locale-option-bar';
-      optBar.innerHTML = '';
-
-      if (currentLang === 'en') {
-        optBar.classList.add('show');
-        optBar.innerHTML = `
-          <span>📏 Unit:</span>
-          <div class="unit-toggle-group">
-            <button class="unit-toggle-btn ${usUnitMode === 'us' ? 'active' : ''}" onclick="setUsUnitMode('us')">US (oz / fl oz)</button>
-            <button class="unit-toggle-btn ${usUnitMode === 'metric' ? 'active' : ''}" onclick="setUsUnitMode('metric')">Metric (100g / 100ml)</button>
-          </div>
-        `;
-      } else if (currentLang === 'ja') {
-        optBar.classList.add('show');
-        optBar.innerHTML = `
-          <label class="tax-label">
-            <input type="checkbox" ${jpIncludeTax ? 'checked' : ''} onchange="toggleJpTax(this.checked)" />
-            <span>🧾 税抜価格に消費税(+8%)を自動加算する</span>
-          </label>
-        `;
-      }
-
-      const container = document.getElementById('items-container');
-      container.innerHTML = '';
-
-      items.forEach((item, index) => {
-        const labelChar = String.fromCharCode(65 + index);
-        const card = document.createElement('div');
-        card.className = 'item-card';
-        card.id = `card-${item.id}`;
-
-        card.innerHTML = `
-          <div class="item-header">
-            <div class="item-label">
-              <span class="item-badge-char">${labelChar}</span>
-              <input type="text" class="name-input" placeholder="${L.namePlaceholder}"
-                value="${item.name}" oninput="updateField(${item.id}, 'name', this.value)" />
-            </div>
-            <span class="winner-tag">${L.winnerTag}</span>
-            ${items.length > 2 ? `<button class="btn-remove" onclick="removeItem(${item.id})">✕</button>` : ''}
-          </div>
-          <div class="input-grid">
-            <div class="field">
-              <label>${L.labelPrice}</label>
-              <input type="number" inputmode="decimal" step="any" placeholder="0"
-                value="${item.price}" oninput="updateField(${item.id}, 'price', this.value)" />
-            </div>
-            <div class="field">
-              <label>${L.labelVol(cfg.unitLabel)}</label>
-              <input type="number" inputmode="decimal" step="any" placeholder="${cfg.baseAmount === 1 && currentCat === 'count' ? '1' : '0'}"
-                value="${item.vol}" oninput="updateField(${item.id}, 'vol', this.value)" />
-            </div>
-            <div class="field">
-              <label>${L.labelQty}</label>
-              <input type="number" inputmode="numeric" placeholder="1"
-                value="${item.qty}" oninput="updateField(${item.id}, 'qty', this.value)" />
-            </div>
-          </div>
-          <div class="item-footer">
-            <span class="total-vol" id="total-${item.id}">${L.totalEmpty}</span>
-            <span class="unit-price" id="unit-${item.id}">${L.perUnitEmpty(cfg.baseText)}</span>
-          </div>
-        `;
-        container.appendChild(card);
-      });
-
-      document.getElementById('btn-add').style.display = items.length >= 4 ? 'none' : 'block';
+      lastLoggedSignature = '';
+      renderItems();
       calculate();
     }
 
     function calculate() {
-      const L = I18N[currentLang];
-      const cfg = getCatConfig();
-      const validResults = [];
+      const t = I18N[currentLang];
+      const uCfg = getUnitConfig();
+      const computed = [];
 
-      items.forEach((item, index) => {
-        const labelChar = String.fromCharCode(65 + index);
-        const displayName = item.name.trim() ? item.name.trim() : `${L.itemPrefix} ${labelChar}`;
-        let price = parseFloat(item.price);
-        if (currentLang === 'ja' && jpIncludeTax && price > 0) {
-          price = price * 1.08;
-        }
-        const vol = parseFloat(item.vol);
-        const qty = parseFloat(item.qty) || 1;
+      items.forEach((it, idx) => {
+        const badgeChar = String.fromCharCode(65 + idx);
+        const displayName = (it.name && it.name.trim()) ? it.name.trim() : `${t.itemPrefix} ${badgeChar}`;
+        const rawPrice = parseFloat(it.price);
+        const rawVol = parseFloat(it.vol);
+        const rawQty = parseFloat(it.qty);
 
-        const cardEl = document.getElementById(`card-${item.id}`);
-        const totalEl = document.getElementById(`total-${item.id}`);
-        const unitEl = document.getElementById(`unit-${item.id}`);
+        const cardEl = document.getElementById(`card-${it.id}`);
+        const totalEl = document.getElementById(`total-${it.id}`);
+        const unitEl = document.getElementById(`unit-${it.id}`);
+        if (cardEl) cardEl.classList.remove('is-winner');
 
-        cardEl.classList.remove('is-winner');
+        if (!isNaN(rawVol) && rawVol > 0 && !isNaN(rawQty) && rawQty > 0) {
+          const shownTotalVol = rawVol * rawQty;
+          if (totalEl) totalEl.textContent = t.totalVol(shownTotalVol, uCfg.unitLabel);
 
-        if (price > 0 && vol > 0 && qty > 0) {
-          const totalVol = vol * qty;
-          const unitPrice = (price / totalVol) * cfg.baseAmount;
+          if (!isNaN(rawPrice) && rawPrice > 0) {
+            const taxedPrice = applyTax(rawPrice);
+            const canonicalTotal = uCfg.toCanonical(shownTotalVol);
+            const perCanonical = taxedPrice / canonicalTotal;
+            const perDisplayBase = uCfg.fromCanonicalPerUnit(perCanonical);
+            const perScaleVal = uCfg.fromCanonicalScale(perCanonical);
 
-          totalEl.textContent = L.totalVol(totalVol, cfg.unitLabel);
-          let unitText = L.perUnit(cfg.baseText, L.formatCurrency(unitPrice));
-          if (cfg.showSub10 && currentLang !== 'en') {
-            const sub10 = (price / totalVol) * 10;
-            unitText += ` (10g: ${L.formatCurrency(sub10)})`;
+            if (unitEl) unitEl.textContent = t.perUnit(uCfg.baseText, t.formatCurrency(perDisplayBase));
+            computed.push({
+              id: it.id,
+              name: displayName,
+              canonicalTotal,
+              perCanonical,
+              perDisplayBase,
+              perScaleVal
+            });
+          } else if (unitEl) {
+            unitEl.textContent = t.perUnitEmpty(uCfg.baseText);
           }
-          unitEl.textContent = unitText;
-
-          validResults.push({
-            id: item.id,
-            name: displayName,
-            price,
-            totalVol,
-            unitPrice
-          });
         } else {
-          totalEl.textContent = L.totalEmpty;
-          unitEl.textContent = L.perUnitEmpty(cfg.baseText);
+          if (totalEl) totalEl.textContent = t.totalEmpty;
+          if (unitEl) unitEl.textContent = t.perUnitEmpty(uCfg.baseText);
         }
       });
 
       const reportBox = document.getElementById('report-box');
-      const trapAlert = document.getElementById('trap-alert');
-      const barChart = document.getElementById('bar-chart');
-
-      if (validResults.length < 2) {
+      if (computed.length < 2) {
         reportBox.classList.remove('show');
         return;
       }
 
-      validResults.sort((a, b) => a.unitPrice - b.unitPrice);
-      const winner = validResults[0];
-      const runnerUp = validResults[1];
-      const maxUnitPrice = validResults[validResults.length - 1].unitPrice;
+      const sig = computed.map(c => `${c.perCanonical.toFixed(6)}:${c.canonicalTotal.toFixed(2)}`).join('|');
+      if (sig !== lastLoggedSignature) {
+        lastLoggedSignature = sig;
+        categoryStats[currentTab] = (categoryStats[currentTab] || 0) + 1;
+        saveCategoryStats();
+        renderAnalyticsChart();
+      }
 
-      document.getElementById(`card-${winner.id}`).classList.add('is-winner');
+      const sorted = [...computed].sort((a, b) => a.perCanonical - b.perCanonical);
+      const winner = sorted[0];
+      const runnerUp = sorted[1];
 
-      barChart.innerHTML = '';
-      validResults.forEach((res, idx) => {
-        const ratio = maxUnitPrice > 0 ? Math.max(15, Math.round((res.unitPrice / maxUnitPrice) * 100)) : 100;
-        const isWin = idx === 0;
-        barChart.innerHTML += `
-          <div class="bar-row">
-            <div class="bar-meta">
-              <span>${isWin ? '🏆 ' : ''}${res.name}</span>
-              <span style="font-family:var(--font-num);">${L.perUnit(cfg.baseText, L.formatCurrency(res.unitPrice))}</span>
-            </div>
-            <div class="bar-track">
-              <div class="bar-fill ${isWin ? 'winner' : ''}" style="width:${ratio}%"></div>
-            </div>
-          </div>
-        `;
+      computed.forEach(c => {
+        if (Math.abs(c.perCanonical - winner.perCanonical) < 1e-9) {
+          const el = document.getElementById(`card-${c.id}`);
+          if (el) el.classList.add('is-winner');
+        }
       });
-
-      const diffUnit = runnerUp.unitPrice - winner.unitPrice;
-      const savePercent = ((diffUnit / runnerUp.unitPrice) * 100).toFixed(1);
-      const scaleSave = (diffUnit / cfg.baseAmount) * cfg.compareScale;
 
       const headlineEl = document.getElementById('report-headline');
       const detailEl = document.getElementById('report-detail');
+      const trapEl = document.getElementById('trap-alert');
+      const barChartEl = document.getElementById('bar-chart');
 
-      const tieThreshold = currentLang === 'en' ? 0.005 : 0.5;
-      if (Math.abs(diffUnit) < tieThreshold) {
-        headlineEl.innerHTML = L.tieHeadline;
-        detailEl.innerHTML = L.tieDetail(cfg.baseText, L.formatCurrency(winner.unitPrice));
+      const diffUnit = runnerUp.perDisplayBase - winner.perDisplayBase;
+      if (Math.abs(diffUnit) < 1e-6 || runnerUp.perCanonical <= 0) {
+        headlineEl.innerHTML = t.tieHeadline;
+        detailEl.innerHTML = t.tieDetail(uCfg.baseText, t.formatCurrency(winner.perDisplayBase));
       } else {
-        headlineEl.innerHTML = L.winHeadline(winner.name, cfg.baseText, L.formatCurrency(diffUnit), savePercent);
-        detailEl.innerHTML = L.winDetail(
-          winner.name,
-          runnerUp.name,
-          cfg.baseText,
-          L.formatCurrency(winner.unitPrice),
-          L.formatCurrency(runnerUp.unitPrice),
-          cfg.compareScaleText,
-          L.formatCurrency(scaleSave)
+        const pct = Math.round(((runnerUp.perCanonical - winner.perCanonical) / runnerUp.perCanonical) * 100);
+        const scaleDiff = (runnerUp.perScaleVal - winner.perScaleVal);
+        headlineEl.innerHTML = t.winHeadline(
+          escapeAttr(winner.name),
+          uCfg.baseText,
+          t.formatCurrency(diffUnit),
+          pct
+        );
+        detailEl.innerHTML = t.winDetail(
+          escapeAttr(winner.name),
+          escapeAttr(runnerUp.name),
+          uCfg.baseText,
+          t.formatCurrency(winner.perDisplayBase),
+          t.formatCurrency(runnerUp.perDisplayBase),
+          uCfg.scaleText,
+          t.formatCurrency(Math.max(0, scaleDiff))
         );
       }
 
-      const largestItem = [...validResults].sort((a, b) => b.totalVol - a.totalVol)[0];
-      if (largestItem.id !== winner.id && (largestItem.unitPrice - winner.unitPrice) >= tieThreshold) {
-        const trapDiff = largestItem.unitPrice - winner.unitPrice;
-        trapAlert.innerHTML = L.trapAlert(largestItem.name, cfg.baseText, L.formatCurrency(trapDiff));
-        trapAlert.classList.add('show');
+      const largestByVol = [...computed].sort((a, b) => b.canonicalTotal - a.canonicalTotal)[0];
+      if (largestByVol && largestByVol.id !== winner.id && largestByVol.perDisplayBase > winner.perDisplayBase) {
+        const extraUnit = largestByVol.perDisplayBase - winner.perDisplayBase;
+        trapEl.innerHTML = t.trapAlert(escapeAttr(largestByVol.name), uCfg.baseText, t.formatCurrency(extraUnit));
+        trapEl.classList.add('show');
       } else {
-        trapAlert.classList.remove('show');
+        trapEl.classList.remove('show');
       }
 
-      const keyword = encodeURIComponent(winner.name);
-      document.getElementById('affiliate-link').href = L.affiliateUrl(keyword);
+      const maxPer = Math.max(...computed.map(c => c.perDisplayBase));
+      barChartEl.innerHTML = computed.map(c => {
+        const pctWidth = maxPer > 0 ? Math.max(8, Math.round((c.perDisplayBase / maxPer) * 100)) : 50;
+        const isWin = Math.abs(c.perCanonical - winner.perCanonical) < 1e-9;
+        return `
+          <div class="bar-row">
+            <div class="bar-meta">
+              <span>${escapeAttr(c.name)}</span>
+              <span>${t.formatCurrency(c.perDisplayBase)} / ${uCfg.baseText}</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill ${isWin ? 'winner' : ''}" style="width:${pctWidth}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
 
+      const queryStr = encodeURIComponent(winner.name);
+      document.getElementById('affiliate-link').href = t.affiliateUrl(queryStr);
       reportBox.classList.add('show');
     }
 
-    render();
+    function renderAnalyticsChart() {
+      const t = I18N[currentLang];
+      const listEl = document.getElementById('analytics-list');
+      const totalEl = document.getElementById('ui-analytics-total');
+      const keys = ['meat', 'snack', 'drink', 'count'];
+      const totalCount = keys.reduce((acc, k) => acc + (categoryStats[k] || 0), 0);
+
+      listEl.innerHTML = keys.map(k => {
+        const label = t.tabs[k].label;
+        const cnt = categoryStats[k] || 0;
+        const share = totalCount > 0 ? Math.round((cnt / totalCount) * 100) : 0;
+        return `
+          <div class="analytics-item">
+            <div class="analytics-top">
+              <span>${label}</span>
+              <span>${share}% (${cnt})</span>
+            </div>
+            <div class="analytics-track">
+              <div class="analytics-fill" style="width:${share}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      if (totalEl) totalEl.textContent = t.analyticsCount(totalCount);
+    }
+
+    function submitFeedback() {
+      const t = I18N[currentLang];
+      const inputEl = document.getElementById('feedback-input');
+      const statusEl = document.getElementById('fb-status');
+      const text = (inputEl.value || '').trim();
+
+      if (!text) {
+        statusEl.textContent = t.fbEmptyMsg;
+        return;
+      }
+
+      const now = new Date();
+      const timeStr = `${now.getMonth() + 1}/${now.getDate()} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      feedbackItems.unshift({ text, time: timeStr, lang: currentLang });
+      if (feedbackItems.length > 10) feedbackItems = feedbackItems.slice(0, 10);
+
+      saveFeedback();
+      inputEl.value = '';
+      statusEl.textContent = t.fbSavedMsg;
+      renderFeedbackList();
+    }
+
+    function renderFeedbackList() {
+      const t = I18N[currentLang];
+      const listEl = document.getElementById('fb-list');
+      if (!feedbackItems.length) {
+        listEl.innerHTML = `<div class="fb-entry"><span class="fb-entry-text" style="color:var(--muted);">${t.fbListEmpty}</span></div>`;
+        return;
+      }
+      listEl.innerHTML = feedbackItems.map(entry => `
+        <div class="fb-entry">
+          <span class="fb-entry-text">${escapeAttr(entry.text)}</span>
+          <span class="fb-entry-time">${escapeAttr(entry.time)}</span>
+        </div>
+      `).join('');
+    }
+
+    renderStaticUI();
+    renderLocaleOptionBar();
+    renderItems();
+    renderAnalyticsChart();
+    renderFeedbackList();
+    loadDemo();
   </script>
 </body>
 </html>
 """
 
 with open("index.html", "w", encoding="utf-8") as f:
-    f.write(html_code)
+    f.write(html_code.strip())
 
-print("✅ 애드센스 대비 가이드·FAQ·개인정보처리방침 섹션이 추가된 v1.4 index.html 생성 완료!")
+print("✅ index.html (홈 화면 추가 안내 + 비교 분석 그래프 + 피드백 칸 통합본) 생성 완료!")
