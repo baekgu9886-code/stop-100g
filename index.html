@@ -478,7 +478,6 @@ html_code = """<!DOCTYPE html>
       font-size: 13.5px;
       line-height: 1.65;
       color: var(--text);
-      margin-bottom: 14px;
     }
 
     .bar-chart {
@@ -509,27 +508,6 @@ html_code = """<!DOCTYPE html>
       transition: width 0.35s ease;
     }
     .bar-fill.winner { background: var(--winner); }
-
-    .btn-affiliate {
-      display: block;
-      width: 100%;
-      text-align: center;
-      background: var(--primary);
-      color: var(--primary-text);
-      text-decoration: none;
-      font-weight: 900;
-      font-size: 14.5px;
-      padding: 14px;
-      border-radius: var(--radius-input);
-      margin-top: 6px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.18);
-    }
-    .affiliate-notice {
-      text-align: center;
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 7px;
-    }
 
     .feature-card {
       background: var(--card);
@@ -713,7 +691,7 @@ html_code = """<!DOCTYPE html>
       box-shadow: var(--shadow-card);
       backdrop-filter: blur(10px);
       font-size: 13px;
-      line-height: 1.65;
+      line-height: 1.7;
     }
     .info-section h2 {
       margin: 0 0 10px;
@@ -730,7 +708,7 @@ html_code = """<!DOCTYPE html>
     [data-theme="luxury"] .info-section h3 { color: #92400E; }
     .info-section p { margin: 0 0 8px; color: var(--text); }
     .info-section ul { margin: 4px 0 10px; padding-left: 18px; color: var(--muted); }
-    .info-section li { margin-bottom: 4px; }
+    .info-section li { margin-bottom: 5px; }
     .policy-box {
       background: var(--card-sub);
       border: 1px solid var(--border);
@@ -738,7 +716,7 @@ html_code = """<!DOCTYPE html>
       padding: 12px;
       font-size: 12px;
       color: var(--muted);
-      margin-top: 10px;
+      margin-top: 12px;
     }
 
     .ad-banner {
@@ -807,12 +785,9 @@ html_code = """<!DOCTYPE html>
       <div class="trap-alert" id="trap-alert"></div>
       <div class="bar-chart" id="bar-chart"></div>
       <div class="report-detail" id="report-detail"></div>
-
-      <a href="#" target="_blank" rel="noopener" class="btn-affiliate" id="affiliate-link"></a>
-      <div class="affiliate-notice" id="ui-affiliate-notice"></div>
     </div>
 
-    <!-- 1. 홈 화면에 추가 안내 -->
+    <!-- 홈 화면 바로가기 안내 -->
     <section class="feature-card" id="install-guide-card">
       <h2 id="ui-install-title"></h2>
       <p class="feature-desc" id="ui-install-desc"></p>
@@ -828,7 +803,7 @@ html_code = """<!DOCTYPE html>
       </div>
     </section>
 
-    <!-- 2. 많이 비교되는 항목/카테고리 분석 그래프 -->
+    <!-- 카테고리별 비교 활동 그래프 -->
     <section class="feature-card" id="analytics-card">
       <h2 id="ui-analytics-title"></h2>
       <p class="feature-desc" id="ui-analytics-desc"></p>
@@ -839,7 +814,7 @@ html_code = """<!DOCTYPE html>
       </div>
     </section>
 
-    <!-- 3. 피드백 칸 (최대 10개 자동 순환 + 이메일 문의 안내) -->
+    <!-- 피드백 칸 (최대 10개 자동 순환 + 이메일 문의 안내) -->
     <section class="feature-card" id="feedback-card">
       <h2 id="ui-feedback-title"></h2>
       <p class="feature-desc" id="ui-feedback-desc"></p>
@@ -1107,20 +1082,17 @@ html_code = """<!DOCTYPE html>
           👉 <b>${scaleText}</b> 기준으로 사면 약 <b>${scaleSaveStr}</b> 아끼는 셈입니다!
         `,
         trapAlert: (name, base, diffStr) => `⚠️ 대용량 함정 경보! 가장 큰 <b>[${name}]</b>이 오히려 ${base}당 <b>${diffStr} 더 비쌉니다!</b>`,
-        affiliateBtn: '🛒 쿠팡에서 온라인 최저가 확인하기 →',
-        affiliateNotice: '※ 쿠팡 파트너스 / 쇼핑 최저가 검색 연동 슬롯',
-        adPlaceholder: '📢 하단 배너 광고 영역 (AdSense / AdFit)',
-        affiliateUrl: (q) => `https://www.coupang.com/np/search?q=${q}`,
+        adPlaceholder: '📢 하단 배너 광고 영역 (AdSense)',
         formatCurrency: (val) => `${Math.round(val).toLocaleString('ko-KR')}원`,
-        installTitle: '📲 홈 화면에 추가해서 앱처럼 쓰기',
-        installDesc: '스토어 설치 없이 브라우저 바로가기로 추가하면 장보기 직전 5초 만에 열 수 있습니다.',
+        installTitle: '📲 브라우저 홈 화면 바로가기 안내',
+        installDesc: '모바일 브라우저 메뉴에서 홈 화면에 추가하면 장보기 중에도 빠르게 열 수 있습니다.',
         iosTitle: 'iPhone / iPad (Safari)',
-        iosSteps: '하단 공유 버튼(□↑) → 아래로 스크롤 → 「홈 화면에 추가」 선택',
+        iosSteps: '하단 공유 아이콘(□↑) → 아래로 스크롤 → 「홈 화면에 추가」 탭',
         androidTitle: 'Android (Chrome)',
-        androidSteps: '우측 상단 메뉴(⋮) → 「홈 화면에 추가」 또는 「앱 설치」 선택',
+        androidSteps: '우측 상단 메뉴(⋮) → 「홈 화면에 추가」 또는 「앱 설치」 탭',
         analyticsTitle: '📊 카테고리별 비교 활동 그래프',
         analyticsDesc: '이 브라우저에서 기록된 카테고리별 비교 활동 비중입니다. (초기 기준값 포함)',
-        analyticsNote: '※ 내 기기 누적 기록 기준 (전체 방문자 분석은 GA4 연동 권장)',
+        analyticsNote: '※ 내 기기 누적 기록 기준 (전체 방문자 통계는 GA4 활용)',
         analyticsCount: (n) => `총 ${n}회 비교 기록`,
         feedbackTitle: '💬 한줄 피드백 & 문의 안내',
         feedbackDesc: '간단한 피드백은 최대 10개까지만 유지되며, 10개를 넘기면 가장 오래된 항목이 자동으로 삭제됩니다.',
@@ -1157,15 +1129,21 @@ html_code = """<!DOCTYPE html>
           ]
         },
         infoHtml: `
-          <h2>📖 멈춰! 100g 사용 가이드 & FAQ</h2>
-          <p>장보기나 온라인 쇼핑에서 '대용량·묶음·할인' 문구만 보고 결제하기 전, 실제 <strong>단위 가격(100g·100ml·1개·oz)</strong>을 빠르게 비교하는 계산기입니다.</p>
+          <h2>📖 멈춰! 100g 단위 가격 가이드 & FAQ</h2>
+          <p>장보기나 온라인 쇼핑에서 '대용량·묶음·할인' 문구만 보고 결제하기 전, 실제 <strong>단위 가격(100g·100ml·1개·oz)</strong>을 빠르게 비교할 수 있도록 만든 웹 계산기입니다.</p>
+          <h3>단위 가격 비교가 중요한 이유</h3>
+          <ul>
+            <li><strong>대용량 함정 확인:</strong> 큰 포장이나 묶음 상품이 항상 100g·100ml당 가격이 저렴한 것은 아니며, 소포장 할인 행사나 구성 수량 차이에 따라 단가가 역전되기도 합니다.</li>
+            <li><strong>묶음 수량 반영:</strong> <code>1개 용량 × 수량</code>을 합산해 총 용량을 구한 뒤 결제 가격을 나누면 묶음 간 실질 단가를 공정하게 비교할 수 있습니다.</li>
+            <li><strong>보관·소비 기한 고려:</strong> 단가가 조금 낮더라도 냉장·유통기한 내에 다 쓰지 못하고 버리게 되면 실제 체감 비용은 오히려 늘어날 수 있습니다.</li>
+          </ul>
           <h3>자주 묻는 질문 (FAQ)</h3>
           <ul>
-            <li><strong>Q. 피드백은 몇 개까지 남나요?</strong> 최대 10개까지만 유지되며, 10개를 초과하면 가장 오래된 피드백이 자동으로 삭제됩니다.</li>
-            <li><strong>Q. 자세한 문의는 어디로 보내나요?</strong> 자세한 피드백이나 문의사항은 <strong>${CONTACT_EMAIL}</strong> 으로 보내주시면 됩니다.</li>
+            <li><strong>Q. 미국 단위(oz, fl oz)나 일본 소비세 계산도 되나요?</strong> 네, 언어 전환에서 영어(EN)를 선택하면 <code>oz</code>·<code>fl oz</code> 전환을, 일본어(JP)를 선택하면 <code>+8%</code> 세율 옵션을 사용할 수 있습니다.</li>
+            <li><strong>Q. 피드백은 몇 개까지 남고, 자세한 문의는 어디로 하나요?</strong> 피드백 목록은 최대 10개까지 유지되며 10개를 넘기면 가장 오래된 항목이 자동 삭제됩니다. 자세한 문의는 <strong>${CONTACT_EMAIL}</strong> 으로 보내주세요.</li>
           </ul>
           <div class="policy-box">
-            <strong>개인정보처리방침 요약:</strong> 입력한 상품명·가격·용량 및 피드백은 브라우저 내에서 처리되며, 광고 게재 시 쿠키 기반 맞춤형 광고가 표시될 수 있습니다.
+            <strong>개인정보처리방침 및 광고 안내:</strong> 본 서비스는 별도 회원가입 없이 이용 가능하며, 입력한 비교 수치와 피드백 기록은 브라우저 로컬 저장소(<code>localStorage</code>)에서 처리됩니다. 향후 광고 게재 시 쿠키 또는 유사 기술을 활용해 맞춤형 광고가 제공될 수 있으며, 문의는 <strong>${CONTACT_EMAIL}</strong> 을 통해 접수합니다.
           </div>
         `
       },
@@ -1197,21 +1175,18 @@ html_code = """<!DOCTYPE html>
           👉 <b>${scaleText}</b> 換算で約 <b>${scaleSaveStr}</b> の差になります。
         `,
         trapAlert: (name, base, diffStr) => `⚠️ 大容量の罠注意！一番大きい <b>[${name}]</b> の方が ${base}あたり <b>${diffStr} 高めです！</b>`,
-        affiliateBtn: '🛒 Amazonで価格をチェック →',
-        affiliateNotice: '※ ショッピング検索リンク枠',
         adPlaceholder: '📢 下部バナー広告枠（AdSense）',
-        affiliateUrl: (q) => `https://www.amazon.co.jp/s?k=${q}`,
         formatCurrency: (val) => `${Math.round(val).toLocaleString('ja-JP')}円`,
         taxToggleLabel: '消費税 +8%（軽減税率）',
-        installTitle: '📲 ホーム画面に追加してアプリ感覚で使う',
-        installDesc: 'ストア不要でホーム画面に追加すると、買い物中にすぐ開けます。',
+        installTitle: '📲 ブラウザのホーム画面に追加',
+        installDesc: 'モバイルブラウザからホーム画面に追加すると、買い物中も素早く開けます。',
         iosTitle: 'iPhone / iPad（Safari）',
         iosSteps: '共有ボタン（□↑）→ 下にスクロール →「ホーム画面に追加」',
         androidTitle: 'Android（Chrome）',
         androidSteps: '右上メニュー（⋮）→「ホーム画面に追加」または「アプリをインストール」',
         analyticsTitle: '📊 カテゴリ別比較グラフ',
         analyticsDesc: 'このブラウザに記録されたカテゴリ別比較の割合です。',
-        analyticsNote: '※ 端末内記録ベース（全体アクセス解析はGA4連携を推奨）',
+        analyticsNote: '※ 端末内記録ベース（全体アクセス解析はGA4を活用）',
         analyticsCount: (n) => `累計 ${n} 回比較`,
         feedbackTitle: '💬 フィードバック＆お問い合わせ',
         feedbackDesc: 'フィードバックは最大10件まで表示され、10件を超えると最も古いものが自動削除されます。',
@@ -1249,14 +1224,19 @@ html_code = """<!DOCTYPE html>
         },
         infoHtml: `
           <h2>📖 ちょっと待って！100g ガイド＆FAQ</h2>
-          <p>スーパーやネット通販で「大容量」「特売」を見る前に、<b>100g・100ml・1個あたり単価</b>を比較できるツールです。</p>
+          <p>スーパーやネット通販で「大容量」「特売」を見る前に、<b>100g・100ml・1個あたり単価</b>を比較できるWebツールです。</p>
+          <h3>単価比較のポイント</h3>
+          <ul>
+            <li><b>大容量の罠チェック：</b>大容量パックが常に割安とは限らず、セール品やセット内容によって単価が逆転することがあります。</li>
+            <li><b>賞味期限・保存スペース：</b>単価が安くても使い切れなければ無駄になるため、普段の消費ペースに合わせて選ぶのがおすすめです。</li>
+          </ul>
           <h3>よくある質問（FAQ）</h3>
           <ul>
-            <li><b>Q. フィードバックは何件まで残りますか？</b> 最大10件まで保持され、10件を超えると最も古いものが自動削除されます。</li>
-            <li><b>Q. 詳細な連絡先は？</b> 詳細なご意見・お問い合わせは <b>${CONTACT_EMAIL}</b> へお願いします。</li>
+            <li><b>Q. ＋8%税込み切り替えとは？</b> 飲食料品などの軽減税率8%を仮定して税込換算できるオプションです。</li>
+            <li><b>Q. フィードバックの保持件数と連絡先は？</b> 最大10件まで保持され、10件を超えると最も古いものが自動削除されます。詳細は <b>${CONTACT_EMAIL}</b> へご連絡ください。</li>
           </ul>
           <div class="policy-box">
-            <b>プライバシー概要：</b>入力値やフィードバックはブラウザ内で処理され、広告配信時にはCookie等が利用される場合があります。
+            <b>プライバシー＆広告について：</b>入力データやフィードバックはブラウザ内で処理され、広告配信時にはCookie等が利用される場合があります。連絡先：<b>${CONTACT_EMAIL}</b>
           </div>
         `
       },
@@ -1288,13 +1268,10 @@ html_code = """<!DOCTYPE html>
           👉 At <b>${scaleText}</b>, you save about <b>${scaleSaveStr}</b>!
         `,
         trapAlert: (name, base, diffStr) => `⚠️ Bulk Trap Alert! The largest option <b>[${name}]</b> actually costs <b>${diffStr} more</b> per ${base}!`,
-        affiliateBtn: '🛒 Check Prices on Amazon →',
-        affiliateNotice: '※ Shopping search link slot',
         adPlaceholder: '📢 Bottom Banner Ad Slot (AdSense)',
-        affiliateUrl: (q) => `https://www.amazon.com/s?k=${q}`,
         formatCurrency: (val) => `$${val.toFixed(2)}`,
-        installTitle: '📲 Add to Home Screen Like an App',
-        installDesc: 'Save a shortcut to your home screen for quick checks right in the grocery aisle.',
+        installTitle: '📲 Add Browser Shortcut to Home Screen',
+        installDesc: 'Save a shortcut from your mobile browser for quick checks while shopping.',
         iosTitle: 'iPhone / iPad (Safari)',
         iosSteps: 'Tap Share (□↑) → Scroll down → Tap “Add to Home Screen”',
         androidTitle: 'Android (Chrome)',
@@ -1340,13 +1317,18 @@ html_code = """<!DOCTYPE html>
         infoHtml: `
           <h2>📖 Stop! 100g Guide & FAQ</h2>
           <p>Compare true unit prices before checkout so big "value" packs don't quietly cost more per gram, ounce, or item.</p>
+          <h3>Why Unit Pricing Matters</h3>
+          <ul>
+            <li><b>Spot Bulk Traps:</b> Larger sizes or multi-packs aren't always cheaper per unit when smaller packs are on promotion.</li>
+            <li><b>Check Shelf Life:</b> Buying extra volume only saves money if you can use it before it spoils.</li>
+          </ul>
           <h3>FAQ</h3>
           <ul>
-            <li><b>Q. How many feedback notes are kept?</b> Up to 10 notes; the oldest item is automatically removed once past 10.</li>
-            <li><b>Q. Where can I send detailed feedback?</b> Please reach out to <b>${CONTACT_EMAIL}</b>.</li>
+            <li><b>Q. Does it support ounces?</b> Yes—switch to <code>oz</code> or <code>fl oz</code> in English mode for weight or liquid volume.</li>
+            <li><b>Q. How many feedback notes are kept, and how do I reach you?</b> Up to 10 notes are stored (oldest removed past 10). Email <b>${CONTACT_EMAIL}</b> for detailed inquiries.</li>
           </ul>
           <div class="policy-box">
-            <b>Privacy Note:</b> Inputs and local feedback stay in your browser; display ads may use cookies when active.
+            <b>Privacy & Ads Note:</b> Inputs and local notes stay in your browser; display ads may use cookies when active. Contact: <b>${CONTACT_EMAIL}</b>
           </div>
         `
       }
@@ -1499,8 +1481,6 @@ html_code = """<!DOCTYPE html>
       document.getElementById('ui-btn-reset').textContent = t.btnReset;
       document.getElementById('btn-add').textContent = t.btnAdd;
       document.getElementById('ui-report-title').textContent = t.reportTitle;
-      document.getElementById('affiliate-link').textContent = t.affiliateBtn;
-      document.getElementById('ui-affiliate-notice').textContent = t.affiliateNotice;
       document.getElementById('ui-ad-placeholder').textContent = t.adPlaceholder;
 
       document.getElementById('ui-install-title').textContent = t.installTitle;
@@ -1816,8 +1796,6 @@ html_code = """<!DOCTYPE html>
         `;
       }).join('');
 
-      const queryStr = encodeURIComponent(winner.name);
-      document.getElementById('affiliate-link').href = t.affiliateUrl(queryStr);
       reportBox.classList.add('show');
     }
 
@@ -1862,7 +1840,6 @@ html_code = """<!DOCTYPE html>
       const now = new Date();
       const timeStr = `${now.getMonth() + 1}/${now.getDate()} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
 
-      // 최신 항목을 앞에 두고, 10개 초과 시 가장 오래된 항목(배열 끝) 자동 삭제
       feedbackItems.unshift({ text, time: timeStr, lang: currentLang });
       if (feedbackItems.length > MAX_FEEDBACK) {
         feedbackItems = feedbackItems.slice(0, MAX_FEEDBACK);
@@ -1909,4 +1886,4 @@ html_code = """<!DOCTYPE html>
 with open("index.html", "w", encoding="utf-8") as f:
     f.write(html_code.strip())
 
-print("✅ index.html (10개 자동 순환 피드백 + BaekTaehan@proton.me 안내 반영) 생성 완료!")
+print("✅ index.html (도메인 연결 및 애드센스 심사 보강 반영본) 생성 완료!")
