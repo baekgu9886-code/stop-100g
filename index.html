@@ -1,24 +1,25 @@
-<!DOCTYPE html>
+html_code = """<!DOCTYPE html>
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>멈춰! 100g | ちょっと待って！100g | Stop! 100g</title>
+  <meta name="description" content="100g, 100ml, oz 단위 가격 비교 및 대용량 함정 판독기. 한국어·일본어·영어 지원." />
   <style>
     /* =========================================
        1. 3가지 테마 컬러 & 디자인 변수
        ========================================= */
     :root, [data-theme="luxury"] {
       --bg: #1C1410;
-      --card: rgba(252, 249, 245, 0.94);
-      --card-sub: rgba(243, 236, 227, 0.9);
-      --primary: #B45309;        /* 고급 딥 브라운/앰버 골드 */
+      --card: rgba(252, 249, 245, 0.95);
+      --card-sub: rgba(243, 236, 227, 0.92);
+      --primary: #B45309;
       --primary-soft: #FEF3C7;
       --primary-text: #FFFFFF;
       --winner: #0F766E;
-      --winner-bg: rgba(240, 253, 250, 0.96);
+      --winner-bg: rgba(240, 253, 250, 0.97);
       --warn: #B91C1C;
-      --warn-bg: rgba(254, 242, 242, 0.96);
+      --warn-bg: rgba(254, 242, 242, 0.97);
       --text: #1E1612;
       --muted: #6E5D53;
       --border: #DFD3C3;
@@ -31,15 +32,15 @@
 
     [data-theme="cute"] {
       --bg: #FFF0F5;
-      --card: rgba(255, 255, 255, 0.93);
-      --card-sub: rgba(255, 242, 247, 0.95);
+      --card: rgba(255, 255, 255, 0.94);
+      --card-sub: rgba(255, 242, 247, 0.96);
       --primary: #FF5C8A;
       --primary-soft: #FFE3EC;
       --primary-text: #FFFFFF;
       --winner: #10B981;
-      --winner-bg: rgba(236, 253, 245, 0.96);
+      --winner-bg: rgba(236, 253, 245, 0.97);
       --warn: #D97706;
-      --warn-bg: rgba(255, 251, 235, 0.96);
+      --warn-bg: rgba(255, 251, 235, 0.97);
       --text: #4A2545;
       --muted: #9D6B8E;
       --border: #FFC2D4;
@@ -52,15 +53,15 @@
 
     [data-theme="digital"] {
       --bg: #050911;
-      --card: rgba(13, 20, 34, 0.90);
-      --card-sub: rgba(22, 33, 54, 0.92);
+      --card: rgba(13, 20, 34, 0.91);
+      --card-sub: rgba(22, 33, 54, 0.93);
       --primary: #00F5D4;
       --primary-soft: rgba(0, 245, 212, 0.15);
       --primary-text: #050911;
       --winner: #39FF14;
-      --winner-bg: rgba(16, 42, 28, 0.93);
+      --winner-bg: rgba(16, 42, 28, 0.94);
       --warn: #FACC15;
-      --warn-bg: rgba(48, 39, 8, 0.94);
+      --warn-bg: rgba(48, 39, 8, 0.95);
       --text: #E2F8FF;
       --muted: #7DD3FC;
       --border: rgba(0, 245, 212, 0.35);
@@ -85,7 +86,6 @@
       overflow-x: hidden;
     }
 
-    /* 라이브 배경화면 캔버스 */
     #live-bg-canvas {
       position: fixed;
       inset: 0;
@@ -103,7 +103,6 @@
       padding: 14px 16px;
     }
 
-    /* 상단 컨트롤 바 */
     .top-controls {
       display: flex;
       justify-content: space-between;
@@ -139,7 +138,6 @@
       color: var(--primary-text);
     }
 
-    /* 헤더 히어로 카드 */
     header {
       background: var(--card);
       border: 1.5px solid var(--border);
@@ -179,7 +177,6 @@
       font-weight: 600;
     }
 
-    /* 카테고리 탭 */
     .tabs {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -207,7 +204,6 @@
       transform: translateY(-1px);
     }
 
-    /* 국가별 특화 옵션 바 */
     .locale-option-bar {
       display: none;
       background: var(--card);
@@ -252,7 +248,6 @@
     }
     .tax-label input { width: 16px; height: 16px; accent-color: var(--primary); }
 
-    /* 유틸 버튼 바 */
     .util-bar {
       display: flex;
       justify-content: space-between;
@@ -284,7 +279,6 @@
       backdrop-filter: blur(8px);
     }
 
-    /* 상품 카드 */
     .item-card {
       background: var(--card);
       border: 2px solid var(--border);
@@ -419,7 +413,6 @@
     }
     .item-card.is-winner .unit-price { color: var(--winner); }
 
-    /* 상품 추가 버튼 */
     .btn-add {
       width: 100%;
       padding: 13px;
@@ -434,7 +427,6 @@
       backdrop-filter: blur(8px);
     }
 
-    /* 분석 리포트 박스 */
     .report-box {
       background: var(--card);
       border-radius: var(--radius-card);
@@ -442,6 +434,7 @@
       border: 2px solid var(--primary);
       box-shadow: var(--shadow-card);
       display: none;
+      margin-bottom: 16px;
       backdrop-filter: blur(12px);
     }
     .report-box.show { display: block; }
@@ -483,7 +476,6 @@
       margin-bottom: 14px;
     }
 
-    /* 시각적 단가 비교 바 차트 */
     .bar-chart {
       margin-bottom: 14px;
       display: flex;
@@ -513,7 +505,6 @@
     }
     .bar-fill.winner { background: var(--winner); }
 
-    /* 수익화 슬롯 1: 최저가 검색 버튼 */
     .btn-affiliate {
       display: block;
       width: 100%;
@@ -535,7 +526,44 @@
       margin-top: 7px;
     }
 
-    /* 수익화 슬롯 2: 하단 고정 광고 배너 영역 */
+    /* 애드센스 대비 가이드·FAQ·개인정보처리방침 섹션 */
+    .info-section {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 18px 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-card);
+      backdrop-filter: blur(10px);
+      font-size: 13px;
+      line-height: 1.65;
+    }
+    .info-section h2 {
+      margin: 0 0 10px;
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--text);
+    }
+    .info-section h3 {
+      margin: 14px 0 6px;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    [data-theme="luxury"] .info-section h3 { color: #92400E; }
+    .info-section p { margin: 0 0 8px; color: var(--text); }
+    .info-section ul { margin: 4px 0 10px; padding-left: 18px; color: var(--muted); }
+    .info-section li { margin-bottom: 4px; }
+    .policy-box {
+      background: var(--card-sub);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-input);
+      padding: 12px;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
     .ad-banner {
       position: fixed;
       bottom: 0;
@@ -562,7 +590,6 @@
   </style>
 </head>
 <body data-theme="luxury">
-  <!-- 3가지 모드 전용 라이브 배경화면 캔버스 -->
   <canvas id="live-bg-canvas"></canvas>
 
   <div class="container">
@@ -607,6 +634,9 @@
       <a href="#" target="_blank" rel="noopener" class="btn-affiliate" id="affiliate-link"></a>
       <div class="affiliate-notice" id="ui-affiliate-notice"></div>
     </div>
+
+    <!-- 애드센스 대비 안내·FAQ·개인정보처리방침 영역 -->
+    <section class="info-section" id="info-section"></section>
   </div>
 
   <div class="ad-banner">
@@ -622,7 +652,6 @@
     let width = 0, height = 0;
     let animTime = 0;
 
-    // 테마별 상태 오브젝트
     let luxuryOrbs = [];
     let cuteBears = [];
     let cuteSparkles = [];
@@ -640,7 +669,6 @@
     }
 
     function initLiveElements() {
-      // 1) 갈색 고급 앰비언트 빛무리 (Luxury Brown)
       luxuryOrbs = Array.from({ length: 7 }, (_, i) => ({
         x: Math.random() * width,
         y: Math.random() * height,
@@ -650,7 +678,6 @@
         color: i % 2 === 0 ? 'rgba(217, 119, 6, 0.14)' : 'rgba(180, 130, 80, 0.12)'
       }));
 
-      // 2) 큐트 곰인형 라이브 배경 (Cute Teddy Bears + Hearts)
       const bearCount = Math.max(6, Math.floor(width / 110));
       cuteBears = Array.from({ length: bearCount }, () => ({
         x: Math.random() * width,
@@ -671,7 +698,6 @@
         phase: Math.random() * Math.PI * 2
       }));
 
-      // 3) 디지털 해킹 매트릭스 (Digital Hacking)
       const fontSize = 15;
       const cols = Math.ceil(width / fontSize);
       matrixDrops = Array.from({ length: cols }, () => ({
@@ -681,7 +707,6 @@
       }));
     }
 
-    // 귀여운 곰인형 드로잉 함수
     function drawTeddyBear(b) {
       ctx.save();
       const swayX = Math.sin(animTime * b.swaySpeed + b.swayOffset) * 14;
@@ -690,39 +715,32 @@
       ctx.rotate(rot);
       ctx.scale(b.scale, b.scale);
 
-      // 왼쪽·오른쪽 귀
       ctx.fillStyle = b.furColor;
       ctx.beginPath();
       ctx.arc(-18, -18, 10, 0, Math.PI * 2);
       ctx.arc(18, -18, 10, 0, Math.PI * 2);
       ctx.fill();
 
-      // 귓속 분홍
       ctx.fillStyle = b.earInner;
       ctx.beginPath();
       ctx.arc(-18, -18, 5, 0, Math.PI * 2);
       ctx.arc(18, -18, 5, 0, Math.PI * 2);
       ctx.fill();
 
-      // 몸통
       ctx.fillStyle = b.furColor;
       ctx.beginPath();
       ctx.ellipse(0, 16, 16, 18, 0, 0, Math.PI * 2);
       ctx.fill();
 
-      // 얼굴
-      ctx.fillStyle = b.furColor;
       ctx.beginPath();
       ctx.arc(0, -4, 21, 0, Math.PI * 2);
       ctx.fill();
 
-      // 주둥이 크림 영역
       ctx.fillStyle = '#FFF5F7';
       ctx.beginPath();
       ctx.ellipse(0, 2, 9, 6.5, 0, 0, Math.PI * 2);
       ctx.fill();
 
-      // 눈 & 코 & 미소
       ctx.fillStyle = '#3B1E36';
       ctx.beginPath();
       ctx.arc(-7, -7, 2.4, 0, Math.PI * 2);
@@ -743,7 +761,6 @@
       ctx.arc(3, 2.5, 3, 0.1 * Math.PI, 0.9 * Math.PI);
       ctx.stroke();
 
-      // 볼터치
       ctx.fillStyle = 'rgba(255, 110, 155, 0.45)';
       ctx.beginPath();
       ctx.arc(-12, 1, 3.8, 0, Math.PI * 2);
@@ -758,7 +775,6 @@
       const theme = document.body.getAttribute('data-theme') || 'luxury';
 
       if (theme === 'luxury') {
-        // 갈색 고급 그라데이션 + 따뜻한 골드/브라운 빛무리
         const grad = ctx.createLinearGradient(0, 0, width, height);
         grad.addColorStop(0, '#231710');
         grad.addColorStop(0.55, '#3A261A');
@@ -784,7 +800,6 @@
         });
 
       } else if (theme === 'cute') {
-        // 몽글몽글 파스텔 핑크 배경 + 곰인형 & 반짝이
         ctx.fillStyle = '#FFF2F6';
         ctx.fillRect(0, 0, width, height);
 
@@ -811,7 +826,6 @@
         });
 
       } else if (theme === 'digital') {
-        // 디지털 해킹 코드 스트림
         ctx.fillStyle = 'rgba(5, 9, 17, 0.22)';
         ctx.fillRect(0, 0, width, height);
 
@@ -896,7 +910,25 @@
             { name: '편의점 5개입 번들', price: 4850, vol: 1, qty: 5 },
             { name: '온라인 20개입 박스', price: 15900, vol: 1, qty: 20 }
           ]
-        }
+        },
+        infoHtml: `
+          <h2>멈춰! 100g 사용 가이드</h2>
+          <p>마트나 온라인 쇼핑몰에서 대용량·묶음 상품이 항상 저렴한 것은 아닙니다. 같은 기준 단위(100g, 100ml, 1개 또는 oz/fl oz)로 환산해야 실제 가격 차이를 정확히 알 수 있습니다.</p>
+          <h3>스마트 장보기 체크포인트</h3>
+          <ul>
+            <li><b>묶음 수량 반영:</b> 5개 묶음이나 6병 팩처럼 여러 개가 들어있다면 <code>1개 용량 × 수량</code>으로 총량을 계산해야 합니다.</li>
+            <li><b>대용량 역전 주의:</b> 프로모션 할인이나 소포장 특가 상품이 대용량보다 단위 가격이 더 낮은 경우가 종종 있습니다.</li>
+            <li><b>보관 및 소비 기한:</b> 신선식품이나 대용량 과자·음료는 다 먹지 못하고 남기면 오히려 손해가 될 수 있습니다.</li>
+          </ul>
+          <h3>자주 묻는 질문 (FAQ)</h3>
+          <ul>
+            <li><b>Q. 한국어·일본어·영어 전환이 가능한가요?</b> 상단 언어 버튼으로 언제든 전환할 수 있으며, 영어 모드에서는 US(oz/fl oz)와 Metric(100g/100ml)을 선택할 수 있습니다.</li>
+            <li><b>Q. 일본 소비세 계산도 되나요?</b> 일본어(JP) 모드에서 세전(税抜) 가격에 8% 소비세를 자동 가산하는 옵션을 제공합니다.</li>
+          </ul>
+          <div class="policy-box">
+            <b>개인정보처리방침 및 이용 안내:</b> 본 웹앱은 입력한 가격·용량 데이터를 외부 서버로 전송·저장하지 않으며, 테마 선택값 등 기본 설정만 브라우저 로컬 환경에서 처리합니다. 광고 및 외부 쇼핑 제휴 링크 이용 시 해당 서비스의 쿠키 및 개인정보 정책이 적용될 수 있습니다.
+          </div>
+        `
       },
 
       ja: {
@@ -955,7 +987,20 @@
             { name: '5食パック袋麺', price: 458, vol: 1, qty: 5 },
             { name: '30食箱買いケース', price: 2480, vol: 1, qty: 30 }
           ]
-        }
+        },
+        infoHtml: `
+          <h2>ちょっと待って！100g 使い方ガイド</h2>
+          <p>スーパーやネット通販では、大容量パックやまとめ買いが常に最安とは限りません。100g・100ml・1個などの基準単価に換算して比べることで、本当にお得な商品を見分けやすくなります。</p>
+          <h3>お買い物チェックのポイント</h3>
+          <ul>
+            <li><b>数量と容量の掛け算：</b>ケース買いや複数パックは「1個の容量 × 数量」で合計量を把握しましょう。</li>
+            <li><b>消費税(8%)の確認：</b>税抜表示の価格を比較する際は、8%加算オプションを活用すると実質支払額に近づきます。</li>
+            <li><b>使い切れる量か確認：</b>生鮮食品やお菓子などは賞味期限や保管スペースもあわせて考慮してください。</li>
+          </ul>
+          <div class="policy-box">
+            <b>プライバシーポリシー・ご案内：</b>入力された数値データは外部サーバーへ送信されず、表示テーマなどの設定はブラウザ内にのみ保持されます。広告や外部リンク先では各サービスのCookieおよびプライバシー規約が適用されます。
+          </div>
+        `
       },
 
       en: {
@@ -1014,7 +1059,20 @@
             { name: '12-Count Carton Eggs', price: 4.29, vol: 1, qty: 12 },
             { name: '30-Count Value Flat', price: 8.99, vol: 1, qty: 30 }
           ]
-        }
+        },
+        infoHtml: `
+          <h2>How Stop! 100g Helps You Shop Smarter</h2>
+          <p>Larger packages or multipacks are not always cheaper per unit. Comparing normalized unit prices—such as per oz, fl oz, 100g, or 100ml—reveals the true value before you check out.</p>
+          <h3>Tips to Avoid Bulk Traps</h3>
+          <ul>
+            <li><b>Multiply multipacks:</b> Enter individual item size and pack quantity so total volume is calculated accurately.</li>
+            <li><b>Watch promotional pricing:</b> Smaller packs or temporary sales can beat family-size prices per unit.</li>
+            <li><b>Factor in shelf life:</b> Only buy bulk quantities you can realistically finish before spoilage.</li>
+          </ul>
+          <div class="policy-box">
+            <b>Privacy Notice:</b> All price and size inputs are calculated locally in your browser without uploading your entries to an external server. Display preferences may be stored locally, and third-party ad or retail links follow their respective privacy policies.
+          </div>
+        `
       }
     };
 
@@ -1155,6 +1213,7 @@
       document.getElementById('affiliate-link').textContent = L.affiliateBtn;
       document.getElementById('ui-affiliate-notice').textContent = L.affiliateNotice;
       document.getElementById('ui-ad-placeholder').textContent = L.adPlaceholder;
+      document.getElementById('info-section').innerHTML = L.infoHtml;
 
       const tabsEl = document.getElementById('ui-tabs');
       tabsEl.innerHTML = '';
@@ -1361,3 +1420,9 @@
   </script>
 </body>
 </html>
+"""
+
+with open("index.html", "w", encoding="utf-8") as f:
+    f.write(html_code)
+
+print("✅ 애드센스 대비 가이드·FAQ·개인정보처리방침 섹션이 추가된 v1.4 index.html 생성 완료!")
