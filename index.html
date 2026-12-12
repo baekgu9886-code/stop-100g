@@ -531,9 +531,6 @@ html_code = """<!DOCTYPE html>
       margin-top: 7px;
     }
 
-    /* =========================================
-       신규 3종 영역 (홈 추가 안내 / 분석 그래프 / 피드백)
-       ========================================= */
     .feature-card {
       background: var(--card);
       border: 1.5px solid var(--border);
@@ -663,8 +660,17 @@ html_code = """<!DOCTYPE html>
       color: var(--winner);
       min-height: 18px;
     }
+    .fb-header-row {
+      margin-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--muted);
+    }
     .fb-list {
-      margin-top: 10px;
+      margin-top: 6px;
       display: flex;
       flex-direction: column;
       gap: 6px;
@@ -682,6 +688,21 @@ html_code = """<!DOCTYPE html>
     }
     .fb-entry-text { word-break: break-word; flex: 1; }
     .fb-entry-time { font-size: 10.5px; color: var(--muted); white-space: nowrap; }
+    .email-contact-box {
+      margin-top: 12px;
+      background: var(--card-sub);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-input);
+      padding: 10px 12px;
+      font-size: 12px;
+      color: var(--text);
+    }
+    .email-contact-box a {
+      color: var(--primary);
+      font-weight: 800;
+      text-decoration: none;
+    }
+    [data-theme="luxury"] .email-contact-box a { color: #92400E; }
 
     .info-section {
       background: var(--card);
@@ -818,7 +839,7 @@ html_code = """<!DOCTYPE html>
       </div>
     </section>
 
-    <!-- 3. 고객 피드백 칸 -->
+    <!-- 3. 피드백 칸 (최대 10개 자동 순환 + 이메일 문의 안내) -->
     <section class="feature-card" id="feedback-card">
       <h2 id="ui-feedback-title"></h2>
       <p class="feature-desc" id="ui-feedback-desc"></p>
@@ -829,7 +850,12 @@ html_code = """<!DOCTYPE html>
           <button type="button" class="btn-submit-fb" id="btn-submit-fb" onclick="submitFeedback()"></button>
         </div>
       </div>
+      <div class="fb-header-row">
+        <span id="ui-fb-recent-label"></span>
+        <span id="ui-fb-cap-label"></span>
+      </div>
       <div class="fb-list" id="fb-list"></div>
+      <div class="email-contact-box" id="ui-email-box"></div>
     </section>
 
     <section class="info-section" id="info-section"></section>
@@ -1049,6 +1075,9 @@ html_code = """<!DOCTYPE html>
     /* =========================================
        3. 다국어(KO / JP / EN) & 단위 계산 로직
        ========================================= */
+    const CONTACT_EMAIL = 'BaekTaehan@proton.me';
+    const MAX_FEEDBACK = 10;
+
     const I18N = {
       ko: {
         themes: { luxury: '✨ 갈색고급', cute: '🧸 큐트곰', digital: '👾 해킹디지털' },
@@ -1093,13 +1122,16 @@ html_code = """<!DOCTYPE html>
         analyticsDesc: '이 브라우저에서 기록된 카테고리별 비교 활동 비중입니다. (초기 기준값 포함)',
         analyticsNote: '※ 내 기기 누적 기록 기준 (전체 방문자 분석은 GA4 연동 권장)',
         analyticsCount: (n) => `총 ${n}회 비교 기록`,
-        feedbackTitle: '💬 피드백 남기기',
-        feedbackDesc: '추가했으면 하는 단위나 테마, 불편한 점을 남겨주세요.',
+        feedbackTitle: '💬 한줄 피드백 & 문의 안내',
+        feedbackDesc: '간단한 피드백은 최대 10개까지만 유지되며, 10개를 넘기면 가장 오래된 항목이 자동으로 삭제됩니다.',
         feedbackPlaceholder: '예: 100g당 가격을 소수점 첫째 자리까지 보고 싶어요.',
-        feedbackBtn: '의견 남기기',
+        feedbackBtn: '피드백 등록',
         fbEmptyMsg: '내용을 먼저 입력해 주세요.',
-        fbSavedMsg: '피드백이 이 브라우저에 저장되었습니다!',
+        fbSavedMsg: '등록 완료! (10개 초과 시 가장 오래된 항목 자동 삭제)',
+        fbRecentLabel: '최근 피드백 목록',
+        fbCapLabel: (n, max) => `${n} / ${max}개`,
         fbListEmpty: '아직 등록된 피드백이 없습니다.',
+        emailBoxHtml: `📩 자세한 문의사항이나 긴 피드백은 <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a> 로 보내주세요.`,
         tabs: {
           meat: { label: '🥩 정육·반찬', sub: '(100g당)', unit: 'g', baseAmt: 100, baseText: '100g', scaleAmt: 1000, scaleText: '1kg(1,000g)', sub10: true },
           snack: { label: '🍪 과자·견과', sub: '(100g/10g)', unit: 'g', baseAmt: 100, baseText: '100g', scaleAmt: 1000, scaleText: '1kg(1,000g)', sub10: true },
@@ -1129,11 +1161,11 @@ html_code = """<!DOCTYPE html>
           <p>장보기나 온라인 쇼핑에서 '대용량·묶음·할인' 문구만 보고 결제하기 전, 실제 <strong>단위 가격(100g·100ml·1개·oz)</strong>을 빠르게 비교하는 계산기입니다.</p>
           <h3>자주 묻는 질문 (FAQ)</h3>
           <ul>
-            <li><strong>Q. 대용량인데 왜 더 비싼 경우가 생기나요?</strong> 프로모션 소포장 할인이나 묶음 구성 차이 때문에 100g·100ml당 단가가 역전되는 경우가 흔합니다.</li>
-            <li><strong>Q. 피드백은 어디에 저장되나요?</strong> 현재 정적 페이지에서는 브라우저 로컬 저장소(<code>localStorage</code>)에 기록되며, 별도 폼/분석 도구를 연결해 확장할 수 있습니다.</li>
+            <li><strong>Q. 피드백은 몇 개까지 남나요?</strong> 최대 10개까지만 유지되며, 10개를 초과하면 가장 오래된 피드백이 자동으로 삭제됩니다.</li>
+            <li><strong>Q. 자세한 문의는 어디로 보내나요?</strong> 자세한 피드백이나 문의사항은 <strong>${CONTACT_EMAIL}</strong> 으로 보내주시면 됩니다.</li>
           </ul>
           <div class="policy-box">
-            <strong>개인정보처리방침 요약:</strong> 입력한 상품명·가격·용량 및 피드백 기록은 사용자 브라우저 내에서 처리되며, 광고 게재 시 쿠키 기반 맞춤형 광고가 표시될 수 있습니다.
+            <strong>개인정보처리방침 요약:</strong> 입력한 상품명·가격·용량 및 피드백은 브라우저 내에서 처리되며, 광고 게재 시 쿠키 기반 맞춤형 광고가 표시될 수 있습니다.
           </div>
         `
       },
@@ -1181,13 +1213,16 @@ html_code = """<!DOCTYPE html>
         analyticsDesc: 'このブラウザに記録されたカテゴリ別比較の割合です。',
         analyticsNote: '※ 端末内記録ベース（全体アクセス解析はGA4連携を推奨）',
         analyticsCount: (n) => `累計 ${n} 回比較`,
-        feedbackTitle: '💬 フィードバックを送る',
-        feedbackDesc: '欲しい機能や単位、改善してほしい点をお知らせください。',
+        feedbackTitle: '💬 フィードバック＆お問い合わせ',
+        feedbackDesc: 'フィードバックは最大10件まで表示され、10件を超えると最も古いものが自動削除されます。',
         feedbackPlaceholder: '例：食品の軽減税率8%計算が便利です。',
-        feedbackBtn: '送信する',
+        feedbackBtn: '投稿する',
         fbEmptyMsg: 'メッセージを入力してください。',
-        fbSavedMsg: 'ブラウザにフィードバックを保存しました！',
+        fbSavedMsg: '追加しました！（10件超過時は古い順から自動削除）',
+        fbRecentLabel: '最近のフィードバック',
+        fbCapLabel: (n, max) => `${n} / ${max} 件`,
         fbListEmpty: 'まだフィードバックはありません。',
+        emailBoxHtml: `📩 詳細なお問い合わせやフィードバックは <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a> までお送りください。`,
         tabs: {
           meat: { label: '🥩 精肉・惣菜', sub: '(100g)', unit: 'g', baseAmt: 100, baseText: '100g', scaleAmt: 1000, scaleText: '1kg', sub10: true },
           snack: { label: '🍪 お菓子・ナッツ', sub: '(100g)', unit: 'g', baseAmt: 100, baseText: '100g', scaleAmt: 1000, scaleText: '1kg', sub10: true },
@@ -1217,8 +1252,8 @@ html_code = """<!DOCTYPE html>
           <p>スーパーやネット通販で「大容量」「特売」を見る前に、<b>100g・100ml・1個あたり単価</b>を比較できるツールです。</p>
           <h3>よくある質問（FAQ）</h3>
           <ul>
-            <li><b>Q. ＋8%税込み切り替えとは？</b> 飲食料品などの軽減税率8%を仮定して税込換算できるオプションです。</li>
-            <li><b>Q. フィードバックはどこに保存されますか？</b> 現在の静的構成ではブラウザのローカルストレージ（<code>localStorage</code>）に保存されます。</li>
+            <li><b>Q. フィードバックは何件まで残りますか？</b> 最大10件まで保持され、10件を超えると最も古いものが自動削除されます。</li>
+            <li><b>Q. 詳細な連絡先は？</b> 詳細なご意見・お問い合わせは <b>${CONTACT_EMAIL}</b> へお願いします。</li>
           </ul>
           <div class="policy-box">
             <b>プライバシー概要：</b>入力値やフィードバックはブラウザ内で処理され、広告配信時にはCookie等が利用される場合があります。
@@ -1268,13 +1303,16 @@ html_code = """<!DOCTYPE html>
         analyticsDesc: 'Breakdown of comparisons logged in this browser (includes baseline sample counts).',
         analyticsNote: '※ Local browser stats (use GA4 for full site-wide traffic)',
         analyticsCount: (n) => `${n} total comparisons`,
-        feedbackTitle: '💬 Leave Feedback',
-        feedbackDesc: 'Share unit ideas, theme requests, or bugs you noticed.',
+        feedbackTitle: '💬 Quick Feedback & Contact',
+        feedbackDesc: 'Up to 10 recent notes are kept; adding past 10 automatically removes the oldest entry.',
         feedbackPlaceholder: 'e.g., Adding fl oz for beverages would be super helpful.',
-        feedbackBtn: 'Submit Feedback',
+        feedbackBtn: 'Post Note',
         fbEmptyMsg: 'Please enter a note first.',
-        fbSavedMsg: 'Saved to this browser!',
-        fbListEmpty: 'No feedback saved yet.',
+        fbSavedMsg: 'Saved! (Oldest removed automatically past 10)',
+        fbRecentLabel: 'Recent Notes',
+        fbCapLabel: (n, max) => `${n} / ${max}`,
+        fbListEmpty: 'No feedback yet.',
+        emailBoxHtml: `📩 For detailed inquiries or longer feedback, email <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.`,
         tabs: {
           meat: { label: '🥩 Meat & Deli', sub: '(100g / oz)', unit: 'g', baseAmt: 100, baseText: '100g', scaleAmt: 1000, scaleText: '1kg', sub10: false },
           snack: { label: '🍪 Snacks', sub: '(100g / oz)', unit: 'g', baseAmt: 100, baseText: '100g', scaleAmt: 1000, scaleText: '1kg', sub10: false },
@@ -1304,8 +1342,8 @@ html_code = """<!DOCTYPE html>
           <p>Compare true unit prices before checkout so big "value" packs don't quietly cost more per gram, ounce, or item.</p>
           <h3>FAQ</h3>
           <ul>
-            <li><b>Q. Does it support ounces?</b> Yes—switch to <code>oz</code> or <code>fl oz</code> in English mode for weight or liquid volume.</li>
-            <li><b>Q. Where is feedback stored?</b> Saved locally in your browser (<code>localStorage</code>) on this static page.</li>
+            <li><b>Q. How many feedback notes are kept?</b> Up to 10 notes; the oldest item is automatically removed once past 10.</li>
+            <li><b>Q. Where can I send detailed feedback?</b> Please reach out to <b>${CONTACT_EMAIL}</b>.</li>
           </ul>
           <div class="policy-box">
             <b>Privacy Note:</b> Inputs and local feedback stay in your browser; display ads may use cookies when active.
@@ -1323,7 +1361,7 @@ html_code = """<!DOCTYPE html>
     const OZ_TO_G = 28.349523125;
     const FL_OZ_TO_ML = 29.5735295625;
     const STORAGE_ANALYTICS_KEY = 'stop100g_cat_stats_v1';
-    const STORAGE_FEEDBACK_KEY = 'stop100g_feedback_v1';
+    const STORAGE_FEEDBACK_KEY = 'stop100g_feedback_10cap_v1';
 
     let currentLang = 'ko';
     let currentTab = 'meat';
@@ -1366,7 +1404,8 @@ html_code = """<!DOCTYPE html>
     function loadFeedback() {
       try {
         const raw = localStorage.getItem(STORAGE_FEEDBACK_KEY);
-        return raw ? JSON.parse(raw) : [];
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed.slice(0, MAX_FEEDBACK) : [];
       } catch (e) {
         return [];
       }
@@ -1374,7 +1413,7 @@ html_code = """<!DOCTYPE html>
 
     function saveFeedback() {
       try {
-        localStorage.setItem(STORAGE_FEEDBACK_KEY, JSON.stringify(feedbackItems));
+        localStorage.setItem(STORAGE_FEEDBACK_KEY, JSON.stringify(feedbackItems.slice(0, MAX_FEEDBACK)));
       } catch (e) {}
     }
 
@@ -1479,6 +1518,8 @@ html_code = """<!DOCTYPE html>
       document.getElementById('ui-feedback-desc').textContent = t.feedbackDesc;
       document.getElementById('feedback-input').placeholder = t.feedbackPlaceholder;
       document.getElementById('btn-submit-fb').textContent = t.feedbackBtn;
+      document.getElementById('ui-fb-recent-label').textContent = t.fbRecentLabel;
+      document.getElementById('ui-email-box').innerHTML = t.emailBoxHtml;
 
       document.getElementById('info-section').innerHTML = t.infoHtml;
 
@@ -1820,8 +1861,12 @@ html_code = """<!DOCTYPE html>
 
       const now = new Date();
       const timeStr = `${now.getMonth() + 1}/${now.getDate()} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+
+      // 최신 항목을 앞에 두고, 10개 초과 시 가장 오래된 항목(배열 끝) 자동 삭제
       feedbackItems.unshift({ text, time: timeStr, lang: currentLang });
-      if (feedbackItems.length > 10) feedbackItems = feedbackItems.slice(0, 10);
+      if (feedbackItems.length > MAX_FEEDBACK) {
+        feedbackItems = feedbackItems.slice(0, MAX_FEEDBACK);
+      }
 
       saveFeedback();
       inputEl.value = '';
@@ -1832,11 +1877,17 @@ html_code = """<!DOCTYPE html>
     function renderFeedbackList() {
       const t = I18N[currentLang];
       const listEl = document.getElementById('fb-list');
-      if (!feedbackItems.length) {
+      const capEl = document.getElementById('ui-fb-cap-label');
+
+      const visibleList = feedbackItems.slice(0, MAX_FEEDBACK);
+      if (capEl) capEl.textContent = t.fbCapLabel(visibleList.length, MAX_FEEDBACK);
+
+      if (!visibleList.length) {
         listEl.innerHTML = `<div class="fb-entry"><span class="fb-entry-text" style="color:var(--muted);">${t.fbListEmpty}</span></div>`;
         return;
       }
-      listEl.innerHTML = feedbackItems.map(entry => `
+
+      listEl.innerHTML = visibleList.map(entry => `
         <div class="fb-entry">
           <span class="fb-entry-text">${escapeAttr(entry.text)}</span>
           <span class="fb-entry-time">${escapeAttr(entry.time)}</span>
@@ -1858,4 +1909,4 @@ html_code = """<!DOCTYPE html>
 with open("index.html", "w", encoding="utf-8") as f:
     f.write(html_code.strip())
 
-print("✅ index.html (홈 화면 추가 안내 + 비교 분석 그래프 + 피드백 칸 통합본) 생성 완료!")
+print("✅ index.html (10개 자동 순환 피드백 + BaekTaehan@proton.me 안내 반영) 생성 완료!")
